@@ -1,0 +1,24 @@
+{
+ "_note": "EXAMPLE. Copy to known-outages.json (gitignored) only when you need it. Acknowledged, DIAGNOSED gaps that healthcheck.js should stop re-reporting. Two shapes: (1) {check, days[]} - past days that check may ignore (unrecoverable history, e.g. scan:no-gap-days); (2) {check, until} - a failing check shown as ACKNOWLEDGED until that date, after which it fails again by itself. An entry with no written-down `cause` (10+ chars) is IGNORED: the point is to silence known history, never to silence a fault. Delete these examples.",
+ "outages": [
+  {
+   "check": "scan:no-gap-days",
+   "days": [
+    "2026-01-05",
+    "2026-01-06"
+   ],
+   "acknowledged": "2026-01-07",
+   "cause": "Example: unexpected shutdown on the 4th; the PC rebooted to the login screen and the Interactive scan task could not run until someone logged in on the 7th.",
+   "why_nothing_caught_it": "A task that never runs still reports State=Ready and LastTaskResult=0, identical to a healthy one.",
+   "fix": "Enabled auto-logon (enable-autologon.ps1) so a session exists after an unattended reboot.",
+   "recoverable": false
+  },
+  {
+   "check": "task:survives-reboot",
+   "until": "2026-02-01",
+   "acknowledged": "2026-01-10",
+   "cause": "Example: auto-logon deliberately left off while travelling with the PC; it is shut down between sessions anyway.",
+   "fix": "Re-evaluate when the PC is left running unattended again."
+  }
+ ]
+}

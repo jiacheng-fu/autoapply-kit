@@ -1,0 +1,750 @@
+{
+  "_README": "Field presets for cs-filter.js / triage.js / queue-rank.js. Pick one in profile.json > targetRoles.preset, add more in targetRoles.alsoPresets (a title is kept if ANY selected preset keeps it), and add your own regexes in targetRoles.keep / targetRoles.kill (kill wins over everything; keep rescues a title from every preset's kill rules except the degree gate). Entry format: a keep/kill entry is either a regex SOURCE string (case-insensitive) or an object {re, flags?, why?, rescue?, note?}. Kill rules run in order BEFORE keep rules; the first matching kill rule is the skip reason. rescue: 'strong' | 'domain' | 'tooling' lets a kill rule yield to that preset's rescue regexes (see software.rescue._note). A {gate:'graduate'} entry marks where the degree-level gate runs; presets without one get it appended last. 'core'/'adjacent' (optional) order the queue inside a company bucket (queue-rank.js roleRank); without them a keep match ranks as core. 'triage' (optional) is the coarse pre-filter triage.js runs first; a preset without it leaves scoping to cs-filter.js. Test a change with: node autoapply/cs-filter.js --test \"Some Job Title\".",
+  "software": {
+    "label": "Software / Computer Science",
+    "skipPrefix": "Not a CS role",
+    "noSignal": "no computer-science signal in the title",
+    "keep": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|programming|coder|full[- ]?stack|back[- ]?end|front[- ]?end|web|mobile|ios|android)\\b",
+        "note": "'programmer' added 2026-08-15: games studios title the job 'Gameplay Programmer Intern' (C++/Unreal); the list had 'programming' but not the noun."
+      },
+      "\\b(gameplay|game (engine|programming|developer|dev)|engine (programmer|developer|engineer)|graphics (programmer|engineer)|rendering|shader|tools (programmer|engineer))\\b",
+      "\\b(a\\.?i\\.?|ml\\b|machine learning|deep learning|generative ai|genai|llm|nlp\\b|reinforcement learning|rl engineer|agentic|robot learning|perception)\\b",
+      "\\b(data engineer|data engineering|data science|data scientist|database|data platforms?)\\b",
+      {
+        "re": "\\b(platforms? engineer(ing)?|infrastructure|cloud|devops|site reliability|sre\\b|systems engineer(ing)?|system integration|integration (&|and) test automation|system triage|network engineer(ing)?|linux|windows engineer)\\b",
+        "note": "Note the (ing)? suffixes: a bare 'platform engineer' followed by \\b can never match 'Platform EngineerING' (how Mastercard titles its SWE internship); same for 'Data PlatformS'."
+      },
+      "\\b(security|cyber ?security|appsec|blockchain)\\b",
+      "\\b(computer science|computer engineer|computer vision|forward deployed|core developer|qa engineer(ing)?|qa automation|test automation|test engineering|robotics)\\b",
+      "\\b(information technology|it intern|it &? ?data systems|technology solutions)\\b",
+      {
+        "re": "\\b(applications? (development|developer)|member of technical staff|mts\\b)\\b",
+        "note": "'Application Development' is how banks, insurers and consultancies name SWE internships; 'Member of Technical Staff' is what AI labs call an engineer. Development/Developer ONLY - 'Applications Engineer' is a customer-facing field role at hardware/industrial employers."
+      },
+      "\\b(agent (development|engineering|engineer)|compiler|distributed systems)\\b",
+      {
+        "re": "\\b(product manag(er|ement)|associate product manager|apm\\b|technical product manager|technical program manag(er|ement)|tpm\\b)\\b",
+        "note": "2026-10-20: product management / TPM widened into scope (DevOps/SRE/platform were already kept)."
+      },
+      "\\bartificial intelligence\\b",
+      {
+        "re": "\\bIT\\b",
+        "flags": "",
+        "note": "'IT' is matched CASE-SENSITIVELY (flags \"\") so the pronoun 'it' never counts."
+      },
+      {
+        "re": "\\b(aiops|mlops|forward deploy(ed|ment)|sdet|tools engineering)\\b",
+        "note": "2026-11-17: 'forward deployed' missed 'Forward DEPLOYMENT'; SDET / tools engineering were missing vocabulary."
+      },
+      "\\b(global|enterprise|digital) technology\\b",
+      {
+        "re": "^(\\d{4}\\s+)?(summer\\s+)?technology\\s+(summer\\s+)?(intern|internship|analyst|associate)\\b",
+        "note": "'Technology' counts only as the internship's NAME ('Technology Intern', 'Global Technology Summer ...'), never as a loose word, so 'Technical Enablement' and 'Food Technology' stay out."
+      }
+    ],
+    "kill": [
+      {
+        "re": "\\b(gas turbine|turbine|combustion|thermal|hvac|piping|welding|foundry|casting)\\b",
+        "why": "mechanical/energy plant",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(structural|civil|geotech|architecture & structural|surveying|construction)\\b",
+        "why": "civil/structural",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(transportation (engineering|planning|engineer)|water (resources|infrastructure)|wastewater|stormwater|environmental engineer(ing)?|traffic engineer(ing)?|highway|bridge engineer|energy infrastructure (credit|debt|finance)|infrastructure (credit|debt|finance|investment|private equity))\\b",
+        "why": "civil infrastructure / infrastructure finance",
+        "rescue": "strong",
+        "note": "2026-11-23: the keep word 'infrastructure' let civil and infrastructure-FINANCE roles in (Transportation, Water). Rescuable by an explicit software word so 'Software Engineer - Water Infrastructure Platform' survives."
+      },
+      {
+        "re": "\\b(chemistry|chemical|biolog|pathology|pharma|clinical|molecul|gcmc|mlff)\\b",
+        "why": "chemistry/bio",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(cmos|chiplet|chip simulation|silicon|wafer|metrology|wet process|lithograph|semiconductor process|device engineer|analog|mixed[- ]signal|rtl|asic|fpga|pcb|circuit|antenna|rf\\b|photonic|optic)\\b",
+        "why": "hardware/semiconductor",
+        "rescue": "tooling",
+        "note": "'chip simulation' added 2026-09-07: 'Chip Simulation Software Intern' is the classic example of why kill runs before keep - simulating silicon is hardware. Deliberately NOT 'chip design': 'Rust Software Engineering Intern, Chip Design Tools' is software tooling. Software that SERVES a hardware domain (tools / infrastructure / compiler around it) is rescued - see rescue.toolingRole + rescue.toolingContext."
+      },
+      {
+        "re": "\\b(cpu\\/ai workload|workload analysis|physics)\\b",
+        "why": "hardware/physics analysis"
+      },
+      {
+        "re": "\\b(equipment engineering|process engineer|manufacturing|industrial engineer|production engineer|supply chain|logistics|quality engineer|reliability engineer - mechanical)\\b",
+        "why": "manufacturing/industrial",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(automation (and|&) controls|controls engineer|plc\\b|scada)\\b",
+        "why": "industrial controls"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit|talent acquisition|human resources|people analytics|communications|editorial|public relations|brand|content|social media|community manager)\\b",
+        "why": "marketing/HR/comms",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(business analyst|business and data analyst|finance strategy|financial analyst|accounting|audit|tax|procurement|legal|compliance|risk analyst)\\b",
+        "why": "business/finance",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(data analyst|data analysis|data analytics|analytics engineer|dashboard development|reporting intern|data specialist|data reporting)\\b",
+        "why": "business analytics, not software",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(engineering aide|technician|operator|field service|facilities|drafting)\\b",
+        "why": "technician/aide",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(product development engineer|product engineering internship|engineering excellence|product development track|product engineer (co-?op|intern))\\b",
+        "why": "non-software product engineering",
+        "rescue": "strong"
+      },
+      {
+        "re": "\\b(applied scientist|research scientist)\\b",
+        "why": "research scientist, not SWE"
+      },
+      {
+        "re": "\\b(product (&|and) strategy|strategy (and|&) product|growth strategy|product analyst|strategy intern|business strategy)\\b",
+        "why": "product/strategy, not engineering",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(race support|utility engineering|field engineer|merchandise|low voltage power|residential energy|zero[- ]emission|drive systems|steering|chassis|powertrain|battery|charging|supercharger|vehicle accessories)\\b",
+        "why": "vehicle/energy engineering, not software",
+        "rescue": "strong"
+      },
+      {
+        "re": "\\b(radiation oncology|protein engineering|computational pathology|drug|genomic)\\b",
+        "why": "medical/bio research",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(all tracks|early interest|general \\/ ai|intern program - engineering|conversion intern program)\\b",
+        "why": "generic pipeline, not a specific software role",
+        "rescue": "strong"
+      },
+      {
+        "gate": "graduate",
+        "why": "requires a graduate student",
+        "note": "Degree-level gate. Its words come from profile.json > hardFilters.excludeIfDegreeNotOffered (Master's -> master's/graduate, PhD -> phd, MBA -> mba). A title that ALSO names the undergraduate path (Bachelor's, BS, Undergraduate) stays open, and 'New Graduate' / 'early career' is not a graduate student."
+      },
+      {
+        "re": "^(engineer|engineering) intern\\b",
+        "why": "unqualified engineering intern - no software signal",
+        "rescue": "strong",
+        "note": "A bare 'Engineering Intern' is almost always general or mechanical engineering at a non-software employer; anything genuinely software carries a qualifier."
+      }
+    ],
+    "rescue": {
+      "_note": "How a kill rule marked rescue:'strong' | 'domain' | 'tooling' can yield. 'strong': the title also matches rescue.strong (e.g. 'AI Product Engineer Intern', 'Powertrain Controls SOFTWARE Engineering Intern'). 'domain': a DOMAIN word (compliance, content, manufacturing...) yields to rescue.clear unless rescue.clearExcept matches ('Software Sales Intern' is still sales) - 2026-10-24, 91 skipped rows literally said software/developer/SWE. 'tooling': software that serves a hardware domain ('Software Engineer Intern - Circuit Simulation infrastructure'). Never rescued on purpose: industrial controls (a 'PLC Programmer' is not CS), research scientist, and the graduate gate.",
+      "strong": "\\b(software|swe\\b|developer|full[- ]?stack|back[- ]?end|front[- ]?end|a\\.?i\\.?|ml\\b|machine learning|programming|application development|sre|site reliability|devops|platform engineer(ing)?)\\b",
+      "clear": "\\b(software|developer|swe|programmer)\\b",
+      "clearExcept": "\\b(software|developer)\\s+(sales|marketing|recruit\\w*)\\b",
+      "toolingRole": "\\bsoftware (engineer|developer|engineering)\\b",
+      "toolingContext": "\\b(tools?|tooling|infrastructure|platform|framework|compiler|sdk)\\b"
+    },
+    "core": [
+      "\\b(software engineer|software engineering|swe\\b|full[- ]?stack|backend|back[- ]end|frontend|front[- ]end|web developer|software developer|platform engineer|systems engineer|infrastructure engineer|application developer)\\b"
+    ],
+    "adjacent": [
+      "\\b(machine learning|ml\\b|ai engineer|data engineer|devops|site reliability|sre\\b|security engineer|cloud engineer|mobile|ios|android|compiler|embedded software)\\b"
+    ],
+    "triage": {
+      "_note": "triage.js runs BEFORE cs-filter.js. off = title-only out-of-scope rules (first match is the reason); keep = rescues that win over off unless keepUnless matches; companyOff = company-name rules, applied only when the title lacks companyOffUnlessTitle.",
+      "off": [
+        {
+          "re": "\\btax\\b|audit|accounting",
+          "why": "tax/accounting"
+        },
+        {
+          "re": "investment analyst|private credit|real estate equity|portfolio manage",
+          "why": "investment/finance"
+        },
+        {
+          "re": "quantitat|quant\\b|\\btrader\\b|trading intern|volatility",
+          "why": "quant/trading",
+          "note": "Quantitative DEVELOPER roles are real software jobs; they sit here so they can be reinstated with one edit (move the quant/trading rule out, or add a targetRoles.keep pattern)."
+        },
+        {
+          "re": "hardware engineer|electrical engineer|mechanical|avionics|environmental test|guidance, navigation|\\bRF\\b|photonic|thermal",
+          "why": "hardware/EE/ME"
+        },
+        {
+          "re": "firmware|embedded (systems|software|linux|engineer)|\\bRTOS\\b|microcontroller|bare[- ]metal|\\bSoC\\b|board bring[- ]?up|device driver",
+          "why": "firmware/embedded",
+          "note": "Embedded Linux/Yocto, RTOS, BLE/RF, board bring-up. Deliberately does NOT match 'compiler', 'LLVM' or 'systems software'."
+        },
+        {
+          "re": "consultant|consulting|marketing|\\bsales\\b|recruit|human resources|\\bHR\\b|communications|paralegal|legal",
+          "why": "non-technical"
+        },
+        {
+          "re": "research scientist|\\bPhD\\b|postdoc",
+          "why": "PhD/research scientist",
+          "note": "PhD students: add a targetRoles.keep pattern or copy this preset to custom without the PhD word."
+        },
+        {
+          "re": "\\bUX\\b|\\bUI\\/UX\\b|user experience design|graphic design|industrial design|product designer|\\bUX\\/UI\\b",
+          "why": "design"
+        },
+        {
+          "re": "\\bFPGA\\b|\\bASIC design\\b|verification engineer|silicon|analog design",
+          "why": "hardware/FPGA"
+        },
+        {
+          "re": "manufactur|naval architect|industrial engineer|process engineer|supply chain|production chief|\\bGIS\\b|webmaster|facilities",
+          "why": "non-software engineering"
+        },
+        {
+          "re": "actuar|underwrit",
+          "why": "actuarial"
+        },
+        {
+          "re": "leadership development|rotational business",
+          "why": "non-engineering program"
+        }
+      ],
+      "keep": [
+        "embedded software|flight software|firmware engineer(ing)? intern.*software",
+        "software engineer",
+        "software (developer|development)|\\bdeveloper intern\\b|cyber ?security|security (engineer|analyst|operations)|security operations center|\\bSRE\\b|site reliability|devops",
+        "quantitative (software )?developer"
+      ],
+      "keepUnless": "quantitat|quant\\b|\\btrader\\b",
+      "companyOff": [
+        {
+          "re": "consultant|consulting",
+          "why": "non-technical",
+          "note": "A plainly titled 'Technology Intern' at a consultancy (e-discovery / document review consulting) is consulting work. Only applied when the title has no engineering word, so a real 'Software Engineer Intern' at a consultancy survives."
+        }
+      ],
+      "companyOffUnlessTitle": "\\b(software|developer|programmer|swe|engineer|engineering)\\b"
+    },
+    "notes": "The original pipeline's scope, unchanged: software engineering, SWE-adjacent (AI/ML engineering, data engineering, security, cloud/DevOps/SRE/platform, dev tooling, IT), product / program management. Out: analytics, hardware/semiconductor, lab science, quant/trading, business, design. Kill rules run BEFORE keep rules, because the disqualifying word is the specific one (\"Data Analytics Intern - People Analytics\" contains \"data\" but is HR reporting)."
+  },
+  "data": {
+    "label": "Data / Analytics",
+    "keep": [
+      "\\b(data (scien(ce|tist)s?|analy(st|sis|tics)|engineer(ing)?|visuali[sz]ation|management|governance|quality|insights?|strategy|operations|intern)|analytics|business intelligence|bi (analyst|developer|engineer)|business analyst|(insights|reporting|research|operations|marketing|product|pricing) analyst|operations research|decision science|statistic(s|al|ian)?|biostatistic\\w*|econometric\\w*|forecasting|quantitative analyst)\\b",
+      "\\b(machine learning|ml\\b|deep learning|artificial intelligence|a\\.?i\\.? (engineer|scientist|research\\w*)|nlp\\b|computer vision|data mining|predictive model\\w*)\\b",
+      "\\b(sql|tableau|power ?bi|looker)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(data entry|data cent(er|re) (technician|operations|construction|facilities|engineer\\w*)|data collection (associate|technician)|data annotat\\w*|data label\\w*)\\b",
+        "why": "not an analytics role (data entry / data center / labeling)"
+      },
+      {
+        "re": "\\b(front[- ]?end|full[- ]?stack|web developer|mobile (developer|engineer)|ios|android|ui\\/ux)\\b",
+        "why": "application / software engineering role"
+      },
+      {
+        "re": "\\b(asic|fpga|rtl|pcb|analog|silicon|semiconductor|firmware)\\b",
+        "why": "hardware role"
+      },
+      {
+        "re": "\\b(summer analyst|investment banking|equity research|credit analyst|financial analyst)\\b",
+        "why": "finance analyst role (finance preset)",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(technician|mechanic|machinist|welder|electrician|plumber|carpenter|installer|assembler|operator|field service|warehouse associate|driver)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(data|analytics|machine learning|statistic\\w*)\\b"
+    },
+    "notes": "Data science, analytics, BI, statistics and ML. Combine with \"software\" (alsoPresets) to also keep data/ML engineering inside SWE titles, or with \"finance\" for financial analysis."
+  },
+  "product": {
+    "label": "Product / Program Management",
+    "keep": [
+      "\\b(product manag(er|ement)|associate product manager|apm\\b|product owner|technical product manager|program manag(er|ement)|technical program manag(er|ement)|tpm\\b|product operations|product strategy|product analyst|product intern|project manag(er|ement)|scrum master|agile coach)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(product (design |development )?engineer(ing)?|manufacturing|mechanical)\\b",
+        "why": "hardware product engineering"
+      },
+      {
+        "re": "\\b(product marketing|marketing)\\b",
+        "why": "marketing role (marketing preset)"
+      },
+      {
+        "re": "\\b(product designer|ux|ui designer|graphic design)\\b",
+        "why": "design role (design preset)"
+      },
+      {
+        "re": "\\b(construction|facilities|real estate|capital projects?)\\b",
+        "why": "construction / facilities project role"
+      },
+      {
+        "re": "\\b(technician|mechanic|machinist|welder|electrician|plumber|carpenter|installer|assembler|operator|field service|warehouse associate|driver)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "notes": "PM / APM / TPM / program and project management. The software preset already keeps PM and TPM titles; use this one alone if PM is your only target."
+  },
+  "finance": {
+    "label": "Finance",
+    "keep": [
+      "\\b(financ(e|ial)|fp ?& ?a|treasury|investment banking|investments?|capital markets|equity research|asset management|wealth management|private (equity|credit|wealth)|venture capital|hedge fund|fixed income|credit|lending|underwriting|portfolio|valuation|m&a|mergers|restructuring|leveraged finance|sales (and|&) trading|global markets|corporate banking|commercial banking|banking|risk management|insurance|actuar(y|ial)|economics?|economist)\\b",
+      "\\b(summer analyst|(investment|credit|equity|treasury|valuation|risk|portfolio|research|markets?|banking|m&a) analyst|summer associate|trading (intern|analyst|assistant)|trader)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|full[- ]?stack|back[- ]?end|front[- ]?end|devops|site reliability|sre\\b|web development|mobile (developer|engineer)|ios|android)\\b",
+        "why": "software engineering role"
+      },
+      {
+        "re": "\\b(data engineer(ing)?|data scien(ce|tist)|machine learning|ml engineer|quant(itative)? developer)\\b",
+        "why": "software / data engineering role"
+      },
+      {
+        "re": "\\b(mechanical|electrical|civil|chemical|manufacturing|hardware) engineer(ing)?\\b",
+        "why": "engineering role"
+      },
+      {
+        "re": "\\b(marketing|brand|social media|content|communications)\\b",
+        "why": "marketing / communications role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(bank teller|teller|customer service|call center|collections? (specialist|agent))\\b",
+        "why": "branch / service role"
+      },
+      {
+        "re": "\\b(accounts payable|accounts receivable|bookkeep\\w*|payroll)\\b",
+        "why": "accounting operations role (accounting preset)"
+      },
+      {
+        "re": "\\b(recruit(er|ing|ment)?|talent acquisition|human resources|hr\\b|people operations)\\b",
+        "why": "HR / recruiting role"
+      },
+      {
+        "re": "\\b(technician|mechanic|machinist|welder|electrician|plumber|carpenter|installer|assembler|operator|field service|warehouse associate|driver)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(financ(e|ial)|fp ?& ?a|treasury|investment banking|banking|credit|valuation|portfolio)\\b"
+    },
+    "notes": "Investment banking, corporate finance, FP&A, treasury, markets, asset / wealth management, credit, insurance. Audit and tax live in \"accounting\" - add it to alsoPresets for both. Trading roles are kept here; set preferences.deprioritizeCompanyKinds to [] if you do NOT want trading sorted last."
+  },
+  "accounting": {
+    "label": "Accounting / Audit / Tax",
+    "keep": [
+      "\\b(accounting|accountant|audit(or|ing)?|assurance|tax(ation)?|controller(ship)?|cpa\\b|bookkeep\\w*|accounts (payable|receivable)|financial reporting|revenue (accounting|recognition)|cost accounting|internal controls?|sox\\b|forensic|reconciliation|general ledger|payroll|fiduciary)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|full[- ]?stack|back[- ]?end|front[- ]?end|devops|site reliability|sre\\b|web development|mobile (developer|engineer)|ios|android)\\b",
+        "why": "software engineering role"
+      },
+      {
+        "re": "\\b(quality audit|safety audit|energy audit|clinical audit)\\b",
+        "why": "non-financial audit"
+      },
+      {
+        "re": "\\b(mechanical|electrical|civil|chemical|manufacturing) engineer(ing)?\\b",
+        "why": "engineering role"
+      },
+      {
+        "re": "\\b(recruit(er|ing|ment)?|talent acquisition|human resources|hr\\b|people operations)\\b",
+        "why": "HR / recruiting role"
+      },
+      {
+        "re": "\\b(technician|mechanic|machinist|welder|electrician|plumber|carpenter|installer|assembler|operator|field service|warehouse associate|driver)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "notes": "Public accounting (audit / assurance / tax), corporate accounting, internal audit, forensic. IT audit / risk advisory titles are kept."
+  },
+  "business": {
+    "label": "Business / Operations / Management",
+    "keep": [
+      "\\b(business|operations|strategy|strategic|management|leadership development|rotational|general management|administration|administrative|entrepreneur\\w*|project (manag\\w*|coordinator)|program coordinator|business development|corporate development|partnerships?|account manag(er|ement)|customer success|client (services|success)|sales|commercial|procurement|purchasing|sourcing|human resources|hr\\b|people (operations|partner)|talent|recruit(ing|er|ment)?|organizational|change management|real estate|retail management|hospitality|merchandising)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|full[- ]?stack|back[- ]?end|front[- ]?end|devops|site reliability|sre\\b|web development|mobile (developer|engineer)|ios|android)\\b",
+        "why": "software engineering role"
+      },
+      {
+        "re": "\\b(mechanical|electrical|civil|chemical|hardware|manufacturing|process|structural) engineer(ing)?\\b",
+        "why": "engineering role"
+      },
+      {
+        "re": "\\b(nurse|nursing|physician|pharmacy|pharmacist|patient care|caregiver|medical assistant|cna\\b)\\b",
+        "why": "clinical role"
+      },
+      {
+        "re": "\\b(research scientist|postdoc|laboratory|lab technician)\\b",
+        "why": "lab / research science role"
+      },
+      {
+        "re": "\\b(cashier|crew member|barista|server|housekeep\\w*|janitor\\w*|custodian)\\b",
+        "why": "hourly service role"
+      },
+      {
+        "re": "\\b(technician|mechanic|machinist|welder|electrician|plumber|carpenter|installer|assembler|operator|field service|warehouse associate|driver)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "notes": "Broad general-business scope: operations, strategy, business development, sales, HR / people, project coordination, rotational and leadership programs. Pair with finance / marketing / consulting as needed."
+  },
+  "consulting": {
+    "label": "Consulting / Advisory",
+    "keep": [
+      "\\b(consult(ing|ant)?|advisory|management consulting|strategy|strategic|transformation|business analyst|deal advisory|transaction services|risk advisory|technology consulting|digital consulting|forensic|valuation services|economic consulting|summer (associate|consultant)|associate consultant)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software (engineer|developer)|developer|programmer|full[- ]?stack|devops|data engineer)\\b",
+        "why": "software engineering role"
+      },
+      {
+        "re": "\\b(mechanical|electrical|civil|structural|geotechnical|environmental|chemical) (engineer(ing)?|consultant)\\b",
+        "why": "engineering consulting role (engineering preset)"
+      },
+      {
+        "re": "\\b(sales consultant|beauty consultant|insurance (agent|consultant)|travel consultant|retail consultant|leasing consultant|enrollment consultant)\\b",
+        "why": "sales role titled consultant"
+      },
+      {
+        "re": "\\b(nurse|nursing|physician|pharmacy|pharmacist|patient care|caregiver|medical assistant|cna\\b)\\b",
+        "why": "clinical role"
+      },
+      {
+        "re": "\\b(technician|mechanic|machinist|welder|electrician|plumber|carpenter|installer|assembler|operator|field service|warehouse associate|driver)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "notes": "Management / strategy consulting, advisory (deals, risk, technology), economic consulting. Retail and sales jobs that use the word \"consultant\" are killed."
+  },
+  "marketing": {
+    "label": "Marketing / Communications",
+    "keep": [
+      "\\b(marketing|brand(ing)?|social media|content|communications?|public relations|pr\\b|digital (marketing|media)|growth marketing|seo\\b|sem\\b|advertising|media (planning|buying|relations)|creative|copywrit\\w*|campaigns?|market research|consumer insights|e-?commerce|influencer|community manager|events?|product marketing|partnership marketing|demand generation|lifecycle marketing|email marketing|journalism|editorial|public affairs|sponsorships?)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|developer|programmer|engineer(ing)?|technician|data scien(ce|tist)|machine learning)\\b",
+        "why": "engineering / technical role"
+      },
+      {
+        "re": "\\bcontent moderat\\w*\\b",
+        "why": "content moderation role"
+      },
+      {
+        "re": "\\b(sales associate|retail associate|cashier|telemarketing|door[- ]to[- ]door)\\b",
+        "why": "hourly sales role"
+      },
+      {
+        "re": "\\b(nurse|nursing|physician|pharmacy|pharmacist|patient care|caregiver|medical assistant|cna\\b)\\b",
+        "why": "clinical role"
+      }
+    ],
+    "notes": "Marketing, brand, digital / social, communications, PR, advertising, market research, content and editorial."
+  },
+  "mechanical": {
+    "label": "Mechanical / Aerospace / Manufacturing Engineering",
+    "keep": [
+      "\\b(mechanical|mechatronics?|aerospace|aeronautic\\w*|astronautic\\w*|propulsion|thermal|thermodynamics|fluids?|hvac|heat transfer|structures|structural analysis|stress analysis|fea\\b|cfd\\b|cad\\b|solidworks|catia|creo|gd&t|design engineer(ing)?|product (design|development) engineer(ing)?|manufacturing( engineer(ing)?)?|production engineer(ing)?|process engineer(ing)?|industrial engineer(ing)?|quality engineer(ing)?|reliability engineer(ing)?|test engineer(ing)?|tooling|machine design|robotics|automotive|vehicle|powertrain|chassis|turbine|energy systems|additive manufacturing|materials engineer(ing)?|packaging engineer(ing)?|project engineer|field engineer|applications engineer|sustaining engineer|systems engineer(ing)?)\\b",
+      "^(engineer|engineering) (intern|co-?op)\\b",
+      "\\bengineering (intern|internship|co-?op)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|full[- ]?stack|back[- ]?end|front[- ]?end|devops|site reliability|web|mobile|ios|android|machine learning engineer|data scien(ce|tist))\\b",
+        "why": "software role"
+      },
+      {
+        "re": "\\b(electrical|electronics?|firmware|embedded|fpga|asic|rtl|pcb|analog|rf\\b|power electronics|circuits?|semiconductor|silicon)\\b",
+        "why": "electrical / electronics role (electrical preset)",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(chemical|chemistry|civil|structural engineer(ing)?|geotechnical|environmental engineer(ing)?)\\b",
+        "why": "chemical / civil role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit\\w*|human resources|accounting|finance|financial|audit|tax|legal|procurement)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(technician|machinist|mechanic|welder|assembler|operator|maintenance (technician|mechanic))\\b",
+        "why": "technician / trades role"
+      },
+      {
+        "re": "\\b(data analyst|business analyst|analytics)\\b",
+        "why": "analytics role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(mechanical|mechatronics?|aerospace|manufacturing)\\b"
+    },
+    "notes": "Mechanical, aerospace, automotive, manufacturing / production / process / quality / test engineering, CAD and design engineering. A bare \"Engineering Intern\" is kept here (it is almost always general or mechanical engineering)."
+  },
+  "electrical": {
+    "label": "Electrical / Computer Engineering (hardware)",
+    "keep": [
+      "\\b(electrical|electronics?|ee\\b|circuits?|pcb|analog|mixed[- ]signal|digital design|rtl|asic|fpga|verification engineer(ing)?|design verification|physical design|hardware|power electronics|power systems?|power engineer(ing)?|embedded|firmware|semiconductor|silicon|chip|soc\\b|vlsi|rf\\b|radio frequency|antennas?|microwave|signal processing|dsp\\b|controls? engineer(ing)?|control systems|instrumentation|test engineer(ing)?|validation engineer(ing)?|substation|protection (and|&) control|utility|grid|transmission|distribution engineer(ing)?|electromagnetic|optics|photonics?|sensors?|robotics|mechatronics?|computer engineer(ing)?|systems engineer(ing)?|product engineer(ing)?|applications engineer)\\b",
+      "^(engineer|engineering) (intern|co-?op)\\b",
+      "\\bengineering (intern|internship|co-?op)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(full[- ]?stack|front[- ]?end|back[- ]?end|web (developer|development)|mobile (developer|app)|ios|android|cloud engineer|devops|site reliability|sre\\b|data scien(ce|tist)|data analyst|business analyst|product manag\\w*)\\b",
+        "why": "software / data / product role"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit\\w*|human resources|accounting|finance|financial|audit|tax|legal|procurement)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(mechanical|civil|structural|chemical|hvac|piping)\\b",
+        "why": "mechanical / civil / chemical role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(technician|electrician|lineman|lineworker|installer|assembler|operator)\\b",
+        "why": "technician / trades role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(electrical|electronics?|hardware|firmware|embedded|power|rf|circuits?|fpga|asic)\\b"
+    },
+    "notes": "Circuits, PCB, analog / digital / RTL / FPGA / ASIC, verification, embedded and firmware, power and utilities, RF, controls, test and validation. Pair with \"software\" to also keep embedded SWE titles that only say \"software\"."
+  },
+  "civil": {
+    "label": "Civil / Environmental / Construction",
+    "keep": [
+      "\\b(civil|structural|geotechnical|geotech|transportation (engineer\\w*|planning|planner)|traffic|water resources|water|wastewater|stormwater|drainage|hydraulic\\w*|hydrolog\\w*|environmental (engineer\\w*|science|consulting|compliance|scientist|specialist)|construction|construction management|estimat(ing|or)|surveying|surveyor|land development|site development|bridge|highway|roadway|pavement|infrastructure|municipal|building (engineer\\w*|science|information modeling)|bim\\b|project engineer|field engineer|superintendent|scheduler|preconstruction|real estate development|urban planning|planner|architecture|architectural|coastal|railroad|rail|airport)\\b",
+      "^(engineer|engineering) (intern|co-?op)\\b",
+      "\\bengineering (intern|internship|co-?op)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\bcivil (rights|litigation|law|service)\\b",
+        "why": "civil law / civil service, not civil engineering"
+      },
+      {
+        "re": "\\b(software|developer|programmer|full[- ]?stack|devops|cloud|site reliability|sre\\b|network engineer\\w*|it infrastructure|infrastructure (software|platform|automation)|platform engineer\\w*|data cent(er|re) (technician|operations))\\b",
+        "why": "software / IT infrastructure role"
+      },
+      {
+        "re": "\\b(infrastructure (credit|debt|finance|investment|private equity|banking)|investment banking|private equity)\\b",
+        "why": "infrastructure finance (finance preset)"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit\\w*|human resources|accounting|finance|financial|audit|tax|legal|procurement)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(electrical engineer\\w*|electronics|firmware|semiconductor|chip|rf\\b)\\b",
+        "why": "electrical role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(laborer|carpenter|electrician|plumber|operator|driver|technician)\\b",
+        "why": "trades / technician role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(civil|structural|construction|environmental|water|transportation|geotechnical)\\b"
+    },
+    "notes": "Civil, structural, geotechnical, transportation, water / environmental engineering, construction management and estimating, surveying, planning."
+  },
+  "chemical": {
+    "label": "Chemical / Materials / Process Engineering",
+    "keep": [
+      "\\b(chemical|chemistry|chemist|process engineer\\w*|process (development|technology|safety|design)|materials?( science| engineer\\w*)?|polymers?|petroleum|refin(ery|ing)|petrochemical|catalys(t|is)|formulation|pharmaceutical|biochemical|bioprocess\\w*|biopharma\\w*|unit operations|production engineer\\w*|plant engineer\\w*|manufacturing engineer\\w*|operations engineer\\w*|energy|oil (and|&) gas|upstream|downstream|reservoir|drilling|corrosion|coatings?|battery|electrochemi\\w*|semiconductor process|wet process|thin films?|metallurg\\w*|ceramics?|environmental engineer\\w*|water treatment|r&d|research (and|&) development|lab(oratory)?|quality engineer\\w*|technical service)\\b",
+      "^(engineer|engineering) (intern|co-?op)\\b",
+      "\\bengineering (intern|internship|co-?op)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|full[- ]?stack|back[- ]?end|front[- ]?end|devops|site reliability|sre\\b|web development|mobile (developer|engineer)|ios|android)\\b",
+        "why": "software role"
+      },
+      {
+        "re": "\\b(energy (trading|sales|finance|analyst)|power trading)\\b",
+        "why": "energy trading / finance role"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit\\w*|human resources|accounting|finance|financial|audit|tax|legal|procurement)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(mechanical|electrical|civil|structural) engineer\\w*\\b",
+        "why": "mechanical / electrical / civil role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(operator|driver|warehouse|truck)\\b",
+        "why": "operator / driver role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(chemical|chemistry|process|materials|polymers?)\\b"
+    },
+    "notes": "Chemical and process engineering, materials science, energy / oil and gas, pharma and bioprocess, R&D labs."
+  },
+  "biomedical": {
+    "label": "Biomedical / Bioengineering / Life Sciences",
+    "keep": [
+      "\\b(biomedical|bioengineer\\w*|biomechanic\\w*|biomaterials?|medical devices?|medical technology|medtech|tissue engineer\\w*|clinical engineer\\w*|clinical research|regulatory affairs|quality (engineer\\w*|assurance)|design (assurance|control)|r&d|research (and|&) development|research (intern|assistant|associate)|life sciences?|biotech\\w*|biology|biological|biochem\\w*|molecular|cell (biology|culture)|genomic\\w*|genetic\\w*|immunolog\\w*|neuro\\w*|physiolog\\w*|diagnostics?|imaging|pharma\\w*|drug (discovery|development)|laboratory|lab|assay|microbiolog\\w*|bioinformatics|computational biology|health ?tech)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software (engineer|developer|engineering)|full[- ]?stack|front[- ]?end|back[- ]?end|web developer|devops|site reliability|cloud engineer)\\b",
+        "why": "software role"
+      },
+      {
+        "re": "\\b(nurse|nursing|physician assistant|pharmacy technician|medical assistant|cna\\b|caregiver|patient care)\\b",
+        "why": "clinical care role (healthcare preset)"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit\\w*|human resources|accounting|finance|financial|audit|tax|legal|procurement)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(electrical|civil|structural|petroleum|mechanical) engineer\\w*\\b",
+        "why": "other engineering role",
+        "rescue": "domain"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(biomedical|bioengineer\\w*|medical devices?|clinical|regulatory|biotech\\w*)\\b"
+    },
+    "notes": "Medical devices, bioengineering, biomaterials, regulatory / quality, clinical research, biotech and life-science labs, bioinformatics."
+  },
+  "supply-chain": {
+    "label": "Supply Chain / Operations / Industrial Engineering",
+    "keep": [
+      "\\b(supply chain|logistics|operations|procurement|purchasing|sourcing|strategic sourcing|buyer|inventory|materials? (management|planning|planner)|demand planning|supply planning|production planning|planner|planning|distribution|fulfillment|warehouse (operations|management|engineer\\w*)|transportation (management|analyst|planning)|freight|shipping|import|export|trade compliance|customs|industrial engineer\\w*|industrial (and|&) systems|operations research|lean|six sigma|continuous improvement|process improvement|manufacturing (operations|engineer\\w*)|production|scm\\b|s&op|vendor management|category management)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software|swe\\b|developer|programmer|full[- ]?stack|back[- ]?end|front[- ]?end|devops|site reliability|sre\\b|web development|mobile (developer|engineer)|ios|android)\\b",
+        "why": "software role"
+      },
+      {
+        "re": "\\b(warehouse associate|picker|packer|forklift|cdl|truck driver|delivery driver|driver|material handler|loader|unloader|stocker|package handler)\\b",
+        "why": "hourly warehouse / driver role"
+      },
+      {
+        "re": "\\b(network operations|security operations|it operations|cloud operations)\\b",
+        "why": "IT / security operations role"
+      },
+      {
+        "re": "\\b(clinical operations|nurse|nursing|patient)\\b",
+        "why": "clinical operations role"
+      },
+      {
+        "re": "\\b(investment (operations|banking)|private equity|trading operations|fund operations)\\b",
+        "why": "finance operations role (finance preset)"
+      },
+      {
+        "re": "\\b(marketing|recruit\\w*|human resources|accounting|audit|tax|legal)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(electrical|civil|structural|chemical) engineer\\w*\\b",
+        "why": "engineering role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(supply chain|logistics|procurement|sourcing|operations)\\b"
+    },
+    "notes": "Supply chain, logistics, procurement / sourcing, planning, distribution, industrial and systems engineering, operations and continuous improvement."
+  },
+  "design": {
+    "label": "Design (UX / Product / Graphic / Industrial)",
+    "keep": [
+      "\\b(designer|design (intern|internship|co-?op)|ux\\b|ui\\b|ui\\/ux|ux\\/ui|user experience|user interface|user research(er)?|ux research(er)?|interaction design|visual design|graphic design|brand design|communication design|motion (design|graphics)|industrial design|product design(er)?|service design|content design|design systems?|illustrat\\w*|creative|art direct\\w*|animat(ion|or)|3d (artist|modeling|modeler)|game art|concept art|typograph\\w*|packaging design|fashion design|interior design|web design(er)?)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(design engineer\\w*|asic design|chip design|circuit design|rtl design|physical design|design verification|analog design|digital design|pcb design|mechanical design|structural design|hardware design|power design|design for (manufactur\\w*|test))\\b",
+        "why": "engineering design role"
+      },
+      {
+        "re": "\\b(software (engineer|developer|engineering)|developer|programmer|full[- ]?stack|back[- ]?end|devops|data (engineer|scientist))\\b",
+        "why": "software / data role"
+      },
+      {
+        "re": "\\b(instructional design|curriculum design|clinical trial design|experiment(al)? design|research design|study design)\\b",
+        "why": "not visual / product design"
+      },
+      {
+        "re": "\\b(marketing|sales|recruit\\w*|accounting|finance)\\b",
+        "why": "business role",
+        "rescue": "domain"
+      },
+      {
+        "re": "\\b(technician|operator)\\b",
+        "why": "technician role"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(designer|design|ux|ui|creative|illustrat\\w*)\\b"
+    },
+    "notes": "UX / UI / product design, user research, visual / graphic / brand / motion design, industrial and packaging design, illustration and art. Engineering \"design\" roles (chip, circuit, mechanical design) are killed."
+  },
+  "healthcare": {
+    "label": "Healthcare / Public Health / Nursing",
+    "keep": [
+      "\\b(health|healthcare|clinical|clinic|nurs(e|ing)|patient|hospital|medical|medicine|pharmac(y|ist)|public health|population health|epidemiolog\\w*|biostatistic\\w*|physician|physical therap\\w*|occupational therap\\w*|speech (therapy|pathology)|dental|dentist|optometr\\w*|care (coordinat\\w*|management)|case manag\\w*|community health|behavioral health|mental health|counsel(ing|or)|social work|wellness|nutrition|dietetic\\w*|athletic training|emt\\b|paramedic|scribe|rn\\b|lpn\\b|cna\\b|caregiver|long[- ]term care|home health)\\b"
+    ],
+    "kill": [
+      {
+        "re": "\\b(software (engineer|developer|engineering)|developer|programmer|full[- ]?stack|devops|site reliability|data engineer\\w*|machine learning engineer)\\b",
+        "why": "software role"
+      },
+      {
+        "re": "\\b(health (and|&) safety|ehs\\b|environmental health (and|&) safety|occupational safety)\\b",
+        "why": "workplace safety (EHS) role"
+      },
+      {
+        "re": "\\bengineer\\w*\\b",
+        "why": "engineering role (biomedical preset)"
+      },
+      {
+        "re": "\\b(sales|account executive|marketing|recruit\\w*|accounting|finance|financial|audit|tax|investment|actuar\\w*)\\b",
+        "why": "business / finance role",
+        "rescue": "domain"
+      }
+    ],
+    "rescue": {
+      "clear": "\\b(public health|population health|clinical|patient|nurs(e|ing)|community health)\\b"
+    },
+    "notes": "Clinical, nursing, allied health, public / population health, health administration and policy, behavioral health. Health-care finance, sales and engineering roles are killed unless you add finance / business / biomedical."
+  },
+  "custom": {
+    "label": "Custom",
+    "keep": [],
+    "kill": [],
+    "notes": "Nothing is kept by default. Put your own keep / kill regex sources in profile.json > targetRoles.keep / targetRoles.kill (case-insensitive). Check them with: node autoapply/cs-filter.js --test \"A Job Title\"."
+  }
+}

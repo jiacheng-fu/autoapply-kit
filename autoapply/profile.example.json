@@ -1,0 +1,311 @@
+{
+  "_meta": {
+    "_README": "TEMPLATE. Copy to autoapply/profile.json (`node autoapply/setup.js` does it) and replace EVERY value with your own. profile.json is gitignored - it never leaves your machine. Every answer the agent types into an application comes from this file; anything not in here is ASKED, never guessed (see docs/PROFILE.md and CLAUDE.md 'Every answer must be true').",
+    "schemaVersion": 1,
+    "lastReviewedByUser": "YYYY-MM-DD"
+  },
+
+  "identity": {
+    "legalFirstName": "Alex",
+    "legalLastName": "Example",
+    "legalFullName": "Alex Example",
+    "middleName": null,
+    "preferredFirstName": null,
+    "_nameUsageRule": "Every name field gets the LEGAL name. Leave 'preferred name' blank unless you set preferredFirstName on purpose - preferred names leak into background-check and test-center vendors that check your ID.",
+    "pronouns": null,
+    "dateOfBirth": "YYYY-MM-DD",
+    "isOver18": true,
+    "legalNameNativeScript": null
+  },
+
+  "contact": {
+    "email": "alex.example@example.com",
+    "phone": "(555) 010-0000",
+    "phoneDigitsOnly": "5550100000",
+    "phoneType": "Mobile",
+    "phoneCountryCode": "+1",
+    "addressLine1": "123 Example Street",
+    "addressLine2": "",
+    "city": "Springfield",
+    "state": "Illinois",
+    "stateAbbr": "IL",
+    "postalCode": "62701",
+    "county": "Sangamon",
+    "country": "United States of America",
+    "countryAbbr": "US",
+    "currentLocationCity": "Springfield, IL"
+  },
+
+  "workAuthorization": {
+    "_note": "Drives the eligibility screens (screen.js / preflight.js / triage.js). Be exact: a 'U.S. citizens only' or clearance posting is skipped unless isUSCitizen is true.",
+    "citizenshipStatus": "U.S. Citizen | U.S. Permanent Resident | Visa holder (F-1/OPT etc.)",
+    "isUSCitizen": true,
+    "isUSPermanentResident": false,
+    "countryOfCitizenship": "United States",
+    "authorizedToWorkInUS": true,
+    "requiresSponsorshipNow": false,
+    "requiresSponsorshipFuture": false,
+    "canObtainSecurityClearance": true
+  },
+
+  "education": {
+    "school": "State University",
+    "schoolAlt": "State University - Main Campus",
+    "schoolOptionNames": [],
+    "_schoolOptionNamesNote": "Exact texts your school appears as in ATS dropdowns (e.g. 'The State University', 'State University-Main'). The Workday/SmartRecruiters fillers pick only an exact name from school / schoolAlt / this list, or a prefix match when it is the ONLY one - several campuses of one system make it ambiguous, and the filler then lists them so you can add the right one here.",
+    "schoolCity": "Springfield",
+    "schoolState": "IL",
+    "schoolCountry": "United States",
+    "currentlyEnrolled": true,
+    "degree": "Bachelor's",
+    "degreeFull": "Bachelor of Science",
+    "major": "Your Major",
+    "minor": null,
+    "fieldOfStudy": "Your Major",
+    "fieldOfStudyFallbacks": ["Closest taxonomy option 1", "Closest taxonomy option 2"],
+    "startDateMonth": "September",
+    "startDateMonthNum": "09",
+    "startDateYear": "2025",
+    "expectedGraduationDate": "2028-05",
+    "expectedGraduationLabel": "May 2028",
+    "coopExpectedGraduationDate": "2028-12",
+    "_coopNote": "If you apply to a co-op / off-cycle term that pushes graduation back a semester, every graduation field on THAT application (and the attached resume) uses coopExpectedGraduationDate. Delete this key if co-ops do not apply to you.",
+    "gpa": "3.50",
+    "gpaScale": "4.00",
+    "classStanding": "Sophomore",
+    "_classStandingNote": "The class standing you want on EVERY form. Registrar credit-hour labels can say something else - forms use this value.",
+    "highestLevelOfEducation": "Bachelor's (in progress)",
+    "relevantCoursework": ["Course 1", "Course 2", "Course 3"],
+    "returningToSchoolAfterInternship": true,
+    "enrolledFullTime": true,
+    "_enrolledFullTimeNote": "Answers 'Are you enrolled full-time in a bachelor's program?' style questions (fillers/ms-eightfold.js). null = the filler leaves the question for you."
+  },
+
+  "experience": [
+    {
+      "_note": "List EVERY role, most recent first. Workday/SuccessFactors work-history fillers type ALL of these - a form that lists only the current job is incomplete.",
+      "company": "Example Company",
+      "title": "Intern",
+      "employmentType": "Internship",
+      "location": "Springfield, IL",
+      "startMonth": "06",
+      "startYear": "2026",
+      "endMonth": "08",
+      "endYear": "2026",
+      "currentlyWorking": false,
+      "bullets": [
+        "Did a concrete thing with a measurable result.",
+        "Did another concrete thing; name the tools you used."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "name": "Example Project",
+      "role": "Creator",
+      "stack": "Tools or methods used",
+      "url": null,
+      "bullets": ["What it does and one result."]
+    }
+  ],
+
+  "currentEmployer": null,
+  "currentTitle": null,
+
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/your-handle",
+    "_linkedinNote": "Use the www. form - some ATS fields reject https://linkedin.com/...",
+    "github": null,
+    "portfolio": null,
+    "personalWebsite": null,
+    "preferredWebsiteField": null
+  },
+
+  "targetRoles": {
+    "_README": "What you are applying FOR. cs-filter.js and triage.js use this to keep/skip titles. Pick a preset from autoapply/role-presets.json (software, data, finance, accounting, business, consulting, marketing, mechanical, electrical, civil, chemical, biomedical, supply-chain, design, healthcare) or 'custom' and fill keep/kill yourself. See docs/FIELD-CONFIG.md.",
+    "preset": "software",
+    "alsoPresets": [],
+    "keep": [],
+    "kill": [],
+    "seniority": "intern",
+    "includeCoops": true
+  },
+
+  "logistics": {
+    "targetSeason": "Summer",
+    "targetYear": 2027,
+    "targetTerm": "Summer 2027 internship",
+    "earliestStartDate": "2027-06-01",
+    "latestEndDate": "2027-08-15",
+    "timezone": "America/New_York",
+    "_timezoneNote": "IANA name. local-date.js stamps every date in THIS zone (never UTC) - deadlines are judged against it.",
+    "willingToRelocate": true,
+    "preferredLocations": "Anywhere in the United States",
+    "requiresRelocationAssistance": false,
+    "relocationRule": {
+      "_note": "Optional cost-of-living gate checked before applying. Leave expensiveMetros empty to disable. Example: [\"New York\", \"San Francisco Bay Area\"] with minHourlyInExpensiveMetro 28 = skip non-big-company roles there that pay less and offer no housing help.",
+      "expensiveMetros": [],
+      "minHourlyInExpensiveMetro": null,
+      "orHousingOrRelocationHelp": true,
+      "exemptBigCompanies": true
+    },
+    "willingToTravel": true,
+    "travelPercentage": "0-25%",
+    "willingToWorkOnsite": true,
+    "hasValidDriversLicense": true,
+    "salaryExpectation": "Negotiable",
+    "hourlyRateExpectation": "Negotiable",
+    "acceptedOffer": null,
+    "_acceptedOfferNote": "If you accept an offer, record {company, role, payHourly, startDate, endDate} here. preferences.offerBar then decides which applications are still worth sending, and co-op terms must not overlap these dates."
+  },
+
+  "preferences": {
+    "excludeDefenseContractors": false,
+    "_excludeDefenseNote": "true = rows from companies on autoapply/defense.js are dropped. Some people exclude them for personal reasons; others do not care.",
+    "deprioritizeCompanyKinds": ["trading"],
+    "focusTiers": true,
+    "_focusTiersNote": "true = queue-rank.js lists big companies first and only fresh rows from smaller ones (see docs/HOW-IT-WORKS.md 'Focus tiers').",
+    "offerBar": null,
+    "_offerBarNote": "Once you hold an offer, describe what would make you switch, e.g. {\"counts\": [\"companies on my dream list\"], \"payAtLeastHourly\": 25}. null = apply to everything in scope.",
+    "_deprioritizeNote": "deprioritizeCompanyKinds: kinds queue-rank.js sorts LAST (not excluded). \"trading\" = trading / quant firms and quant-trading roles; \"defense\" = defense contractors (when excludeDefenseContractors is false). [] = no demotion - a finance student who wants trading roles should remove \"trading\".",
+    "holds": [],
+    "_holdsNote": "Companies whose queued rows should NOT lead the queue for now, by your own standing rule: [{\"company\": \"<regex on the company name>\", \"reason\": \"<why>\"}]. Examples: {\"company\": \"^acme\", \"reason\": \"waiting for a referral - apply after it is filed\"}, {\"company\": \"^tesla\", \"reason\": \"bot protection blocks automated submit - apply by hand\"}. Held rows sink to the end of their tier in queue-rank.js; nothing is skipped. Application caps do not go here - limits.js handles them from application-limits.json."
+  },
+
+  "priorRelationship": {
+    "previouslyEmployedHere": false,
+    "currentContractorOrContingentWorker": false,
+    "hasRelativesEmployedHere": false,
+    "referredByEmployee": false,
+    "subjectToNonCompete": false,
+    "boundByConfidentialityAgreement": false
+  },
+
+  "voluntaryDisclosures": {
+    "_note": "Your own choices for EEO / self-identification questions. Use the exact option you want; 'Decline to self-identify' is always allowed. The fillers match options by their WHOLE text ('Male' is a substring of 'Female').",
+    "gender": "Decline to self-identify",
+    "hispanicOrLatino": "Decline to self-identify",
+    "raceEthnicity": "Decline to self-identify",
+    "veteranStatus": "I am not a protected veteran",
+    "disabilityStatus": "I do not want to answer",
+    "sexualOrientation": "Decline to self-identify",
+    "transgenderIdentity": "Decline to self-identify",
+    "everServedInMilitary": null,
+    "_everServedInMilitaryNote": "false = you never served, so the fillers may also pick never-served wordings ('I AM NOT A VETERAN', 'I have never served in the U.S. Military', 'No') for the veteran question. true or null = only the exact veteranStatus text is picked. Each value above may also be an array of acceptable option texts; for a race CHECKBOX list, every listed option is ticked."
+  },
+
+  "consents": {
+    "smsTextMessages": true,
+    "backgroundCheck": true,
+    "dataProcessingAcknowledgement": true,
+    "marketingOptIn": false
+  },
+
+  "documents": {
+    "_note": "Paths RELATIVE to the repo root. The resume is built by resume/convert-to-pdf.js and tailored per job by autoapply/resume-for.js.",
+    "resumeHtml": "resume/My_Resume.html",
+    "resume": "resume/My_Resume.pdf",
+    "transcript": null,
+    "coverLetter": null,
+    "resumeVariants": [],
+    "_resumeVariantsNote": "Optional extra HTML->PDF builds that convert-to-pdf.js rebuilds every run alongside the main resume, e.g. [{\"html\": \"resume/My_Resume_Fair.html\", \"pdf\": \"resume/My_Resume_Fair.pdf\"}] for a printed career-fair copy. Keep facts identical across variants. Until resumeHtml exists, the tailor and PDF scripts fall back to resume/example-resume.html."
+  },
+
+  "answerBank": {
+    "_note": "Reusable facts for free-text and skills fields. Only things that are TRUE and on your resume.",
+    "skillsForForms": ["Excel", "Python", "Public Speaking"],
+    "selfRatings": { "Excel": "advanced", "Python": "intermediate" },
+    "languagesSpoken": [
+      { "language": "English", "proficiency": "Native" }
+    ],
+    "notableProject": "One or two sentences about your strongest project.",
+    "greatestStrength": null,
+    "priorInternshipIndustry": null,
+    "functionalArea": null,
+    "competitionsParticipated": [],
+    "_screeningAnswersNote": "Used by autoapply/workday-fill.js and greenhouse-fill.js. priorInternshipIndustry / functionalArea: the option text for 'What industry was your prior internship in?' / 'functional area' dropdowns (null = ask). competitionsParticipated: competitions/olympiads you took part in; an EMPTY list lets a filler tick 'I have not participated in any of these competitions' - leave it absent if you would rather answer by hand.",
+    "skillOptionAliases": {},
+    "_skillOptionAliasesNote": "Extra EXACT option names an ATS skills list uses for one of your skillsForForms, e.g. { \"Excel\": [\"MS Excel\"] }. The Workday filler already accepts 'X', 'X (Programming Language)', 'X (Software)' and a few common aliases; any other auto-picked pill is deleted.",
+    "howDidYouHearPrefer": ["^Job Board\\s*[-:]\\s*Other$", "^Other Job Board$", "^Job Board$", "^(Internet|Online) Job (Board|Posting|Site|Search)s?$", "^Job Posting$", "^Other$", "^(Corporate|Company) (Website|Careers? Site)$"],
+    "_howDidYouHearPreferNote": "Regexes tried IN ORDER against each 'How did you hear about us?' option's whole text. Keep them neutral: the fillers refuse any option that claims a referral, a recruiter contact, an employee relationship or a career fair / campus event. languagesSpoken entries may also carry \"fluent\": true, \"aliases\": [...] (other names a list uses for the language) and \"fallbacks\": [...]."
+  },
+
+  "questionPatterns": [
+    { "match": "(legally )?authoriz(ed|ation) to work", "answer": "Yes", "confidence": "high" },
+    { "match": "require .*(sponsorship|immigration)", "answer": "No", "confidence": "high" },
+    { "match": "now or in the future.*sponsor", "answer": "No", "confidence": "high" },
+    { "match": "18 years of age or older", "answer": "Yes", "confidence": "high" },
+    { "match": "previously (been )?(employed|worked) (by|for|at)", "answer": "No", "confidence": "high" },
+    { "match": "relatives? (employed|working) (by|for|at)", "answer": "No", "confidence": "high" },
+    { "match": "non-?compete", "answer": "No", "confidence": "high" }
+  ],
+
+  "unknownQuestionPolicy": {
+    "action": "WRITE_IF_FREETEXT_ELSE_ASK",
+    "_description": "Free-text / essay questions (why us, tell us about a project): write them in your voice from material in this file, submit, and record the text in learnedAnswers.writtenEssays. A FACTUAL question whose answer is not in this file: ask you once, record your answer in learnedAnswers, never guess."
+  },
+
+  "learnedAnswers": {
+    "_README": "Answers you gave the agent mid-session, so they are never asked twice. Shape: { question, answer, yourWords, date, firstUsed }. Example entries below - replace or delete them.",
+    "highestLevelOfEducation": {
+      "question": "Highest level of education completed / in progress",
+      "answer": "Bachelor's (in progress)",
+      "date": "YYYY-MM-DD"
+    },
+    "howDidYouHearFallback": {
+      "question": "How did you hear about us? (when no truthful 'job board' option exists)",
+      "answer": "Company career site; otherwise any neutral source. Never Referral, Recruiter, or a career fair you did not attend.",
+      "date": "YYYY-MM-DD"
+    },
+    "compensationExpectationIntern": {
+      "question": "Desired pay / salary expectation (intern)",
+      "answer": "Fair market rate for the role and location; open to the posted range.",
+      "date": "YYYY-MM-DD"
+    },
+    "writtenEssays": {}
+  },
+
+  "neverAutoAnswer": [
+    "Any question whose truthful answer is not already in this file",
+    "Statements of personal or religious belief",
+    "Financial or lifestyle commitments (unpaid relocation, housing at own cost) you have not approved",
+    "Social Security Number or tax-credit (WOTC) screens - skip voluntary ones entirely",
+    "Forms that say they must be completed without AI assistance",
+    "Anything that would claim a referral, relationship, or status you do not have"
+  ],
+
+  "retiredAnswers": [
+    {
+      "_note": "Answers you USED to give and have since changed. audit.js flags any saved filler in .playwright-mcp/ whose code still selects one (an old filler reused on the next req would ship the retired answer again). pattern = JavaScript regex source, flags optional. Class standing is checked automatically from education.classStanding. Delete these examples if they do not apply.",
+      "pattern": "high school|some college",
+      "flags": "i",
+      "why": "highest education is Bachelor's (in progress) - see education.highestLevelOfEducation"
+    }
+  ],
+
+  "hardFilters": {
+    "_description": "Postings matching these are skipped before any form is opened.",
+    "excludeIfRequiresUSCitizenship": false,
+    "excludeIfRequiresSecurityClearance": false,
+    "excludeIfDegreeNotOffered": ["Master's only", "PhD only", "MBA"],
+    "_excludeIfDegreeNotOfferedNote": "Drives the degree gate in cs-filter.js (titles) and screen.js (posting text). A bachelor's student lists all three; a master's student lists only \"PhD only\"; a PhD student lists none ([]).",
+    "excludeIfCountryNotUS": true,
+    "ineligibleProgramPatterns": [],
+    "_ineligibleProgramPatternsNote": "Regex sources (case-insensitive) for programs restricted to a group you are NOT part of, so applying would be untrue - e.g. \"\\\\bwomen'?s\\\\b|women in tech\", \"\\\\bhbcu\\\\b\", \"latinas? in\". triage.js skips matching titles as 'affinity program - not eligible'. Leave [] if you are eligible for all of them; nothing is assumed."
+  },
+
+  "voiceProfile": {
+    "_rule": "Free-text answers are written in YOUR voice from real material only. Paste 2-3 paragraphs you actually wrote into sourceOfTruth so the agent can match your style.",
+    "carryOver": [
+      "Lead with the actual point. No 'I am excited to' openers.",
+      "Plain concrete words over corporate vocabulary.",
+      "Every claim must be backed by something in this file or the resume."
+    ],
+    "neverUse": ["passionate", "synergy", "leverage"],
+    "sourceOfTruth": "Paste a short sample of your own writing here.",
+    "lengthGuide": "Match the box: 2-4 sentences unless the form asks for more."
+  },
+
+  "openQuestionsForUser": {}
+}

@@ -1,0 +1,29 @@
+{
+  "_about": "EXAMPLE. Copy to funnel-stages.json (gitignored - it is your application history) and replace these fictional rows. funnel.js reads it to draw the Sankey chart. `applications`: every application that got PAST 'applied' (a company-sent test, screening questionnaire, recruiter screen, interview or offer), checked by hand against the row's notes. `url` must equal the row's url in state.json. `stages`, in order, from: Screening questionnaire, Assessment, Recruiter screen, Passed screening, Interview, Offer. `ifStillOpen` = where the band ends while the row is still submitted: Waiting (= 'Waiting on them'), Accepted, Test not taken yet, or Not completed. A rejected/dead row ends in Rejected / Closed automatically. `evidence` = the dated facts that justify the stages. `reviewedNoStage`: rows whose notes MENTION a test/interview but that you checked and that did not get a next step - listing them silences funnel.js's 'CHECK THESE' guard for that row.",
+  "applications": [
+    {
+      "url": "https://example.wd1.myworkdayjobs.com/en-US/Careers/job/Example-City/Example-Intern_R0000001",
+      "company": "Example Co",
+      "title": "Example Intern",
+      "stages": ["Assessment", "Interview"],
+      "ifStillOpen": "Waiting",
+      "evidence": "online assessment invite 2026-01-05, done 01-07; interview 01-20"
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/exampleco/jobs/0000002",
+      "company": "Example Two",
+      "title": "Summer Intern",
+      "stages": ["Recruiter screen"],
+      "ifStillOpen": "Waiting",
+      "evidence": "recruiter screen 2026-02-03"
+    }
+  ],
+  "reviewedNoStage": [
+    {
+      "url": "https://jobs.ashbyhq.com/exampleco/00000000-0000-0000-0000-000000000003",
+      "company": "Example Three",
+      "title": "Intern",
+      "why": "notes mention 'no interview invite' - plain rejection, no next step"
+    }
+  ]
+}

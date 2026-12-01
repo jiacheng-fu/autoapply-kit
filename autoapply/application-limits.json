@@ -1,0 +1,106 @@
+{
+  "_note": "Companies that genuinely cap how many roles you may apply to. Once a cap is used up at such a company, the remaining queued rows there are noise. EVERY entry needs a verbatim quote from the company (evidence). Rule: check the source before treating any company as capped - a first draft of this file parked 86 rows on assumptions, and reading the sources showed the two biggest were wrong. Dates in `evidence` are when the quote was read; caps change, so re-read the live page before relying on an old entry.",
+  "_ledgerNote": "This file holds only the RULES. Your own usage (which reqs you applied to, when) goes in the gitignored autoapply/application-limits.local.json: { \"used\": { \"<rule match>\": [ { \"date\": \"YYYY-MM-DD\", \"req\": \"...\" } ] } }, keyed by the rule's `match`. limits.js also counts submitted/opened/rejected rows in state.json, so the ledger is only needed for applications made outside this pipeline.",
+  "limits": [
+    {
+      "match": "belvedere",
+      "policy": "one-position-at-a-time",
+      "evidence": "Their Lever application form, read 2026-08-08, carries a required acknowledgement: 'Your application will be reviewed for one position at a time. If you're interested in multiple roles, please apply to your top choice.'",
+      "action": "park"
+    },
+    {
+      "match": "tiktok|bytedance",
+      "policy": "max-2-applications-per-window-across-tiktok-and-bytedance",
+      "evidence": "TikTok's apply page (lifeattiktok.com) prints, verbatim: \"From 2026-07-01 to 2026-12-31, you can submit up to 2 job applications (including referrals) within the “Undergraduate/Master Intern - 2027 Start” recruitment project.\" The job descriptions add: \"Candidates may apply to a maximum of two positions across Our Company and its affiliates globally\" - the portal supplies the WINDOW and the PROJECT SCOPE, which the JD does not.",
+      "action": "count-before-applying",
+      "cap": 2,
+      "scope": "TikTok + ByteDance + all affiliates, globally",
+      "guidance": "Spend the two slots deliberately. Prefer a \"(General Hire)\" req: those state they are \"evaluated by multiple teams within the organization\", which pools one application across many teams. The first stage after resume screening is an online assessment. When a new recruitment project opens (a new window), update `window` and `resetsOn` from the portal text.",
+      "window": "2026-07-01 to 2026-12-31 (the \"Undergraduate/Master Intern - 2027 Start\" recruitment project)",
+      "resetsOn": "2027-01-01"
+    },
+    {
+      "match": "amazon",
+      "policy": "max-10-roles-at-a-time",
+      "evidence": "Amazon's University Talent FAQ (amazon.jobs/content/en/faq/university-talent), read 2026-08-27. Q 'Can I apply to multiple roles?' answered VERBATIM: 'You can apply and interview for a maximum of 10 roles at a time. We encourage you to thoroughly review the job description as well as basic and preferred qualifications before applying to any role(s) to ensure your skills, experience, and career goals best align with the role.' Also verbatim from the same page: 'You may be asked to go through the interview process for individual roles separately. Additionally, your recruiting point of contact for each role may be different.'",
+      "action": "cap-at-10",
+      "referralNote": "SEPARATE CONSTRAINT, same FAQ: referrals are PER JOB ID and must precede that application. Verbatim: 'We are unable to add referrals to applications that have already been submitted and are in process.' / 'Don't withdraw your application to reapply with a referral. The withdraw feature is a permanent action for the rest of the season for that specific job ID.' / 'If you'd like to be referred to another role, you definitely can! Please have the Amazon employee submit your referral first.' So multiple referrals across different reqs ARE allowed; what is impossible is retro-adding one to an already-submitted req. If you can get a referral, have it filed BEFORE you apply (a preferences.holds entry in profile.json keeps those rows from leading the queue meanwhile)."
+    },
+    {
+      "match": "optiver",
+      "policy": "assessment-still-resumable-after-deadline",
+      "evidence": "Optiver's assessment instructions say: 'You can access the assessment using your original link, even if the deadline listed in OAP has passed. Simply reopen the incomplete task(s) and continue from where you left off.'",
+      "action": "not-a-block-the-candidate-can-resume-any-time",
+      "note": "Not an application cap - recorded so a lapsed Optiver assessment deadline is not mistaken for a closed application. Completing the final section re-opens the application. The one real loss is a section that was STARTED but not finished: that cannot be reset or resent. One assessment gates several Optiver roles at once."
+    },
+    {
+      "match": "google|alphabet",
+      "policy": "max-3-applications-per-30-days",
+      "evidence": "Google Careers' own application flow, Step 1 banner, read 2026-08-31. VERBATIM: 'You can submit up to 3 applications every 30 days.' Shown with a 'Learn more' link. This is a ROLLING 30-day window, not a per-role cap.",
+      "action": "cap-at-3-per-30-days",
+      "note": "A limits.js deferral is a hypothesis: ALWAYS re-read the live banner in Google's apply flow before treating a Google req as unavailable - the flow shows no banner and no block while slots are free. Google often posts one role as separate BS / MS / PhD reqs; apply only to the one matching your degree level (the PhD req's minimum qualification reads 'Pursuing a PhD program ...'). Some generic-sounding intern reqs are region-only (EMEA) - read the minimum qualifications for the location before spending a slot."
+    },
+    {
+      "match": "waymo",
+      "policy": "max-5-applications-per-60-days",
+      "evidence": "careers.withwaymo.com application form, read 2026-09-03 and re-read unchanged 2026-09-30: 'To ensure thorough consideration of each application, candidates may submit up to 5 job applications within a 60-day period. We encourage you to carefully review job descriptions and apply to positions that best match your skills. Applications beyond this limit will not be considered.' The JD adds: 'To be in consideration for multiple roles, you will need to apply to each one individually - please apply to the top 3 roles you are interested in.'",
+      "action": "count-before-applying",
+      "note": "Many Waymo intern reqs are MS/PhD-gated; spend slots only on reqs whose title names your degree level (e.g. 'BS')."
+    },
+    {
+      "match": "ibm",
+      "policy": "advisory-apply-narrowly-not-a-hard-cap",
+      "evidence": "To give yourself the best opportunity for success, we advise applying only to roles that align with your skills and experience, rather than applying broadly across all entry-level positions. You'll receive a status update email for each application, so be sure to check your IBM Careers account regularly",
+      "evidenceSource": "Verbatim from IBM's 2027 intern postings, read 2026-09-04",
+      "action": "pick-best-fitting-reqs-only",
+      "windowNote": "This is IBM ADVICE, not an enforced cap - there is no stated numeric limit. Honour its intent: apply only to the IBM reqs that best match your background, not every specialist track."
+    },
+    {
+      "match": "coinbase",
+      "policy": "max-3-applications-per-6-months",
+      "evidence": "Coinbase careers postings, Disclosures section, read 2026-09-18: 'Application Limit: Candidates may submit a maximum of 3 applications within a 6-month period.'",
+      "action": "count-before-applying"
+    },
+    {
+      "match": "skydio",
+      "policy": "max-5-applications-per-60-days-and-1-per-role-per-90-days",
+      "evidence": "Skydio's Ashby application form (\"This job has application limits\"), read 2026-10-24: \"Please Note: To ensure a fair and thoughtful review process, candidates may submit one application per role every 90 days and up to five total applications across all Skydio roles within any 60-day period.\"",
+      "action": "count-before-applying"
+    },
+    {
+      "match": "^microsoft",
+      "policy": "max-10-active-applications",
+      "evidence": "At the cap, POST /api/application/v2/submit returns HTTP 400 with body {\"message\": \"You've reached the 10-application limit. To apply for additional roles, withdraw applications you no longer wish to pursue from your Action Center until your active total falls below 10.\"}. Rejected or closed applications move to Inactive and do NOT count against the cap. The form shows NO error on screen - only the network response says why; the button just does nothing.",
+      "action": "count-before-applying",
+      "note": "A withdrawal frees a slot: a withdrawn application moves to inactiveApplications (isWithdrawn=true) in GET /api/pcsx/dashboard/applications and the active count drops. Read the count from that API, NOT the Submitted tab, which still lists withdrawn cards. Withdrawn and Not Selected applications get allowReApply=false - a withdrawal is permanent for that req, so only withdraw closed, long-silent reqs, never one with an assessment or interview in flight."
+    },
+    {
+      "match": "ernst & young|ernst and young|^ey$",
+      "policy": "advisory-max-2-applications-per-6-months",
+      "evidence": "Read 2026-11-23 on two EY pages. EY's Yello job postings (eyglobal.yello.co) say verbatim: \"To make the most of your application experience, please limit yourself to two applications within a six-month period.\" Step 1 of the Yello application form repeats it: \"For the best EY experience, we recommend applying to no more than TWO positions within a six-month period.\" Advisory wording (please limit / we recommend), not a portal-enforced block.",
+      "action": "count-before-applying"
+    }
+  ],
+  "_confirmed_no_limit": [
+    {
+      "company": "Optiver",
+      "evidence": "Optiver assessment portal banner, read 2026-08-08: 'Duplicate assessments may appear WHILE APPLYING FOR VARIOUS ROLES, please note that you will only need to complete each assessment once.' That sentence presumes applying to several roles; it caps assessment repeats, not applications.",
+      "note": "Was wrongly listed as a limit in the first draft of this file. The quote says the opposite."
+    }
+  ],
+  "_unverified_do_not_park": [
+    {
+      "company": "ByteDance",
+      "why": "jobs.bytedance.com/en/help renders to 281 characters with no policy text, and the FAQ endpoint returns nothing. Covered by the TikTok portal rule above (the recruitment project spans TikTok and ByteDance); no separate ByteDance rule."
+    },
+    {
+      "company": "Palantir",
+      "why": "palantir.com/careers/faq is JS-rendered and returned 14 characters. No published policy was found saying one outcome closes other reqs. Not parked on limit grounds. Note separately that their Lever forms carry an invisible hCaptcha which will not be automated."
+    },
+    {
+      "company": "Hudson River Trading",
+      "why": "An unsourced note claims 'ONE application allowed - it covers all their roles', but hudsonrivertrading.com/careers/faq does not state it. Plausible but uncited, so not parked until someone re-reads their form."
+    }
+  ],
+  "_schemaNote": "EVERY entry in limits[] MUST have BOTH `match` (a regex string) and `policy`, plus `evidence` carrying the company's verbatim quote. A 2026-09-14 entry written with company/limit/quote instead of match/policy/evidence made limits.js build new RegExp(undefined) - which is /(?:)/ and matches EVERY company - and it silently parked 100 live rows. limits.js now hard-errors on a malformed entry rather than treating it as a catch-all. Policy grammar limits.js understands: 'max-N-...-per-D-days|months' (rolling window), 'max-N-...-per-window' + resetsOn (+ window start date), '...active...' or '...at-a-time' (active cap), 'advisory...'/'...not-a-hard-cap' (never parks); action 'park' parks the rest once any outcome exists."
+}

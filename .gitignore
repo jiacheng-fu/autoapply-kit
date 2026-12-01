@@ -1,0 +1,63 @@
+# ---------------------------------------------------------------------------
+# YOUR DATA - never commit. These files hold your identity, your application
+# history and your passwords. The kit ships only *.example files; setup.js
+# copies them to the real names below on first run.
+#
+# If you want version history of your own state, keep your copy of this repo
+# PRIVATE and remove lines deliberately - never push state/profile to a public
+# fork. `node autoapply/pii-scan.js` checks staged files against your own
+# pii-denylist.txt before you commit.
+# ---------------------------------------------------------------------------
+autoapply/profile.json
+autoapply/state.json
+autoapply/state.backup-*.json
+autoapply/credentials.json
+autoapply/credentials*.json
+credentials-backup-*
+*.enc
+autoapply/portal-status.json
+autoapply/scan-status.json
+autoapply/health.json
+autoapply/health-notified.txt
+autoapply/priority.json
+autoapply/listings.json
+autoapply/funnel-stages.json
+autoapply/funnel.html
+autoapply/funnel-sankeymatic.txt
+autoapply/known-outages.json
+autoapply/application-limits.local.json
+autoapply/inbox/
+autoapply/.jd/
+autoapply/NEXT.md
+autoapply/DEADLINES.md
+autoapply/SESSION-HANDOFF.md
+autoapply/FINISH-LIST.md
+autoapply/prep/
+autoapply/research/
+pii-denylist.txt
+
+# Your resume, transcript and tailored outputs
+resume/*.html
+!resume/example-resume.html
+resume/*.pdf
+resume/tailor/out/
+resume/tailor/out-coop/
+resume/tailor/*.generated.html
+
+# Browser artifacts: snapshots and built fillers contain your profile values
+.playwright-mcp/
+secrets/
+*.env
+
+# Machine-local
+node_modules/
+package-lock.json
+*.log
+Thumbs.db
+.DS_Store
+.vscode/
+*.swp
+.claude/settings.local.json
+
+# Per-user company scoring for tiers.js (lists companies you applied to)
+autoapply/company-scores.json

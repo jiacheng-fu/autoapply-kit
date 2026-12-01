@@ -1,0 +1,51 @@
+{
+  "_README": "EXAMPLE company scores for tiers.js (offer comparison + dashboard rank). Copy to company-scores.json and replace these fictional entries with the companies YOU applied to. Keys are lowercase substrings matched against the company name in state.json (longest key wins). Every sub-score is 0-10: ret = return-offer likelihood, car = where the full-time job leads in 5-10 years, brand = recruiter legibility, comp = pay (intern and full-time trajectory), fit = fit to YOU (your experience and interests, not 'is it a good job'), stab = company stability. conf = how much to trust the row (high/med/low). tags: any tag listed in profile.json > preferences.deprioritizeCompanyKinds caps fit at 5. rejected: true ranks the company separately (history stays honest without punching gaps in the main order). An alias entry {\"alias\": \"<key>\"} points a second spelling at the same company.",
+  "weights": { "ret": 0.25, "car": 0.25, "brand": 0.15, "comp": 0.15, "fit": 0.10, "stab": 0.10 },
+  "tiers": {
+    "1": "Big tech / household name",
+    "2": "Elite specialist firm (e.g. quant, top consulting, top bank)",
+    "3": "Hot unicorn / scaleup",
+    "4": "Established public company",
+    "5": "Early startup, consultancy or non-core role"
+  },
+  "companies": {
+    "example big tech": {
+      "name": "Example Big Tech Co", "tier": 1, "kind": "Big tech", "conf": "med",
+      "size": "~100,000 employees, public",
+      "s": { "ret": 6, "car": 9, "brand": 10, "comp": 8, "fit": 6, "stab": 9 },
+      "note": "Top brand and very stable. Marked DOWN on return offer: conversion depends on team headcount, and a no is common even for strong interns."
+    },
+    "ebtc": { "alias": "example big tech" },
+    "example trading": {
+      "name": "Example Trading Firm", "tier": 2, "kind": "Market maker", "conf": "low",
+      "size": "~1,000 employees, private",
+      "tags": ["trading"],
+      "s": { "ret": 8, "car": 8, "brand": 7, "comp": 10, "fit": 7, "stab": 8 },
+      "note": "Small intern classes hired explicitly as the full-time pipeline, so conversion is high if you perform. Fit is capped at 5 while 'trading' is in deprioritizeCompanyKinds."
+    },
+    "example manufacturer": {
+      "name": "Example Manufacturer", "tier": 4, "kind": "Industrial / non-tech", "conf": "med",
+      "size": "~50,000 employees, public",
+      "s": { "ret": 8, "car": 4, "brand": 5, "comp": 5, "fit": 5, "stab": 9 },
+      "note": "Structured program with good conversion and very stable - but internal roles at a non-core company can be a slow start. High ret, lower car: the model surfaces exactly that trade-off."
+    },
+    "example consultancy": {
+      "name": "Example Consultancy", "tier": 5, "kind": "IT consultancy", "conf": "low",
+      "size": "~100 employees, private",
+      "s": { "ret": 8, "car": 3, "brand": 2, "comp": 4, "fit": 4, "stab": 6 },
+      "note": "The classic trap: consultancies convert interns readily, so you would probably GET the offer - but the work can be hard to pivot out of. High ret, low car."
+    },
+    "example startup": {
+      "name": "Example Startup", "tier": 5, "kind": "Early startup", "conf": "low",
+      "size": "~30 employees, seed",
+      "s": { "ret": 5, "car": 6, "brand": 2, "comp": 5, "fit": 7, "stab": 3 },
+      "note": "Most autonomy and the least safety. At this size a return offer depends entirely on the next raise."
+    },
+    "example rejected co": {
+      "name": "Example Rejected Co", "tier": 3, "kind": "Scaleup", "conf": "low", "rejected": true,
+      "size": "~500 employees, private",
+      "s": { "ret": 7, "car": 7, "brand": 5, "comp": 7, "fit": 6, "stab": 6 },
+      "note": "Rejected. Kept so the model stays honest about history; ranked separately (900+)."
+    }
+  }
+}

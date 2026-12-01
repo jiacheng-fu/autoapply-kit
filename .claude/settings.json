@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "mcp__playwright__*",
+      "mcp__claude_ai_Gmail__*"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git reset --hard origin/*)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~*)",
+      "mcp__claude_ai_Gmail__delete_label"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

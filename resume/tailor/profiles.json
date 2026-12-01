@@ -1,0 +1,145 @@
+{
+  "_note": [
+    "Tier 0 role families. A profile NEVER adds content - it only reorders what is",
+    "already in YOUR canonical resume (profile.json > documents.resumeHtml; the kit",
+    "falls back to resume/example-resume.html), which is the single source of truth.",
+    "That is the whole safety argument: output is a permutation of the source, so a",
+    "tailored resume cannot claim anything the canonical resume does not.",
+    "",
+    "match    - regex tested against the job TITLE (case-insensitive). First hit wins,",
+    "           in the order listed here, so put the specific families before broad ones.",
+    "keywords - terms boosted to the front of skills lines and used to rank bullets.",
+    "           Match is case-insensitive substring, so 'react' hits 'React/Vite'.",
+    "",
+    "The families below are EXAMPLES, keyed to resume/example-resume.html: every keyword",
+    "appears in that file (`--audit` shows none dead). 'security' is an empty template - the",
+    "example resume has no security work. Replace the",
+    "keywords with words from YOUR resume and keep only the families for roles you apply",
+    "to. Not a CS student? Delete the software families and copy 'finance' or",
+    "'mechanical' as a template for your field (e.g. a 'civil' family matching",
+    "civil|structural|geotech|transportation with your AutoCAD/Civil 3D/surveying terms).",
+    "",
+    "To add a family: copy a block, pick keywords that ALREADY appear in the resume.",
+    "A keyword that matches nothing is dead weight - `node tailor.js --audit` lists them.",
+    "Keep 'default' (match .*) LAST - it catches every title nothing else matched."
+  ],
+  "profiles": [
+    {
+      "id": "ml",
+      "label": "ML / AI",
+      "match": "machine learning|\\bml\\b|\\bai\\b|artificial intel|deep learn|\\bllm\\b|\\bnlp\\b|data scien|generative",
+      "keywords": [
+        "Python",
+        "pandas",
+        "regression",
+        "R",
+        "MATLAB",
+        "statistics",
+        "SQL",
+        "Tableau",
+        "dashboards",
+        "forecasting"
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "Finance / Accounting (non-CS example)",
+      "match": "financ|accounting|accountant|audit|\\btax\\b|investment|banking|treasury|fp&a|actuar|equity research|credit analyst|wealth|budget",
+      "keywords": [
+        "financial modeling",
+        "cost-benefit analysis",
+        "forecasting",
+        "Excel",
+        "VBA",
+        "XLOOKUP",
+        "pivot tables",
+        "budget",
+        "Financial Accounting",
+        "Engineering Economics",
+        "inventory planning",
+        "SQL"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data / Analytics",
+      "match": "\\bdata\\b|analytics|analyst|business intelligence|\\bbi\\b|statistic|insights|reporting",
+      "keywords": [
+        "SQL",
+        "Python",
+        "pandas",
+        "R",
+        "Tableau",
+        "dashboards",
+        "regression",
+        "Excel",
+        "forecasting",
+        "survey",
+        "statistical"
+      ]
+    },
+    {
+      "id": "backend",
+      "label": "Backend / Infrastructure / Platform",
+      "match": "back.?end|infrastructure|platform|distributed|site reliab|\\bsre\\b|devops|cloud|api engineer|server",
+      "keywords": [
+        "REST API",
+        "Node.js",
+        "PostgreSQL",
+        "SQL",
+        "Python",
+        "Git",
+        "unit tests",
+        "Jest",
+        "database"
+      ]
+    },
+    {
+      "id": "fullstack",
+      "label": "Frontend / Full-Stack",
+      "match": "front.?end|full.?stack|\\bweb\\b|\\bui\\b|\\bux\\b|react|product engineer|application develop",
+      "keywords": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Node.js",
+        "REST API",
+        "PostgreSQL",
+        "charts",
+        "web app"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "label": "Mechanical / Manufacturing / Industrial (non-CS example)",
+      "match": "mechanical|manufactur|industrial|process engineer|quality engineer|design engineer|\\bcad\\b|product design|operations engineer|supply chain|logistics|production",
+      "keywords": [
+        "SolidWorks",
+        "AutoCAD",
+        "FEA",
+        "MATLAB",
+        "time studies",
+        "lean manufacturing",
+        "process mapping",
+        "statistical process control",
+        "throughput",
+        "layout",
+        "Manufacturing Processes",
+        "Operations Research"
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Security (EMPTY TEMPLATE - add keywords from YOUR resume)",
+      "match": "secur|appsec|application security|cryptog|privacy|trust.{0,3}safety|vulnerab|pen.?test|penetration test|offensive secur|red team|malware|reverse engineer|threat intel|incident response|\\bsoc analyst\\b",
+      "keywords": []
+    },
+    {
+      "id": "default",
+      "label": "General (no signal in title)",
+      "match": ".*",
+      "keywords": []
+    }
+  ]
+}

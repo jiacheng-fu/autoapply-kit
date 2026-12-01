@@ -1,0 +1,1325 @@
+[
+  {
+    "name": "Stripe",
+    "ats": "greenhouse",
+    "slug": "stripe",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Databricks",
+    "ats": "greenhouse",
+    "slug": "databricks",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Figma",
+    "ats": "greenhouse",
+    "slug": "figma",
+    "fields": [
+      "software",
+      "design"
+    ]
+  },
+  {
+    "name": "Discord",
+    "ats": "greenhouse",
+    "slug": "discord",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Robinhood",
+    "ats": "greenhouse",
+    "slug": "robinhood",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Anthropic",
+    "ats": "greenhouse",
+    "slug": "anthropic",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Scale AI",
+    "ats": "greenhouse",
+    "slug": "scaleai",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Airtable",
+    "ats": "greenhouse",
+    "slug": "airtable",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Vercel",
+    "ats": "greenhouse",
+    "slug": "vercel",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Anduril",
+    "ats": "greenhouse",
+    "slug": "anduril",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Anduril",
+    "ats": "greenhouse",
+    "slug": "andurilindustries",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Appian",
+    "ats": "greenhouse",
+    "slug": "appian",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Axon",
+    "ats": "greenhouse",
+    "slug": "axontalentcommunity",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Virtu Financial",
+    "ats": "greenhouse",
+    "slug": "virtu",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "PDT Partners",
+    "ats": "greenhouse",
+    "slug": "pdtpartners",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Aquatic Capital Management",
+    "ats": "greenhouse",
+    "slug": "aquaticcapitalmanagement",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "ats": "greenhouse",
+    "slug": "cloudflare",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Astranis",
+    "ats": "greenhouse",
+    "slug": "astranis",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Tenstorrent",
+    "ats": "greenhouse",
+    "slug": "tenstorrentuniversity",
+    "fields": [
+      "software",
+      "electrical"
+    ]
+  },
+  {
+    "name": "Optiver",
+    "ats": "greenhouse",
+    "slug": "optiverprivate",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Chicago Trading Company",
+    "ats": "greenhouse",
+    "slug": "ctccampusboard",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Redwood Materials",
+    "ats": "greenhouse",
+    "slug": "redwoodmaterials",
+    "fields": [
+      "software",
+      "chemical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Later",
+    "ats": "greenhouse",
+    "slug": "later",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "BlackEdge Capital",
+    "ats": "greenhouse",
+    "slug": "blackedgecapital",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Toshiba Global Commerce Solutions",
+    "ats": "greenhouse",
+    "slug": "toshibaglobalcommercesolutions",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Neuralink",
+    "ats": "greenhouse",
+    "slug": "neuralink",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical",
+      "biomedical"
+    ]
+  },
+  {
+    "name": "Quantiq",
+    "ats": "greenhouse",
+    "slug": "quantiq",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Old Mission Capital",
+    "ats": "greenhouse",
+    "slug": "oldmissioncapital",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Akuna Capital",
+    "ats": "greenhouse",
+    "slug": "akunacapital",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Tower Research Capital",
+    "ats": "greenhouse",
+    "slug": "towerresearchcapital",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Jump Trading",
+    "ats": "greenhouse",
+    "slug": "jumptrading",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "IMC Trading",
+    "ats": "greenhouse",
+    "slug": "imc",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Roblox",
+    "ats": "greenhouse",
+    "slug": "roblox",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Epic Games",
+    "ats": "greenhouse",
+    "slug": "epicgames",
+    "fields": [
+      "software",
+      "design"
+    ]
+  },
+  {
+    "name": "Riot Games",
+    "ats": "greenhouse",
+    "slug": "riotgames",
+    "fields": [
+      "software",
+      "design"
+    ]
+  },
+  {
+    "name": "Waymo",
+    "ats": "greenhouse",
+    "slug": "waymo",
+    "fields": [
+      "software",
+      "data",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Nuro",
+    "ats": "greenhouse",
+    "slug": "nuro",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Motional",
+    "ats": "greenhouse",
+    "slug": "motional",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Lucid Motors",
+    "ats": "greenhouse",
+    "slug": "lucidmotors",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Zscaler",
+    "ats": "greenhouse",
+    "slug": "zscaler",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Samsara",
+    "ats": "greenhouse",
+    "slug": "samsara",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Flexport",
+    "ats": "greenhouse",
+    "slug": "flexport",
+    "fields": [
+      "software",
+      "supply-chain"
+    ]
+  },
+  {
+    "name": "Faire",
+    "ats": "greenhouse",
+    "slug": "faire",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Gusto",
+    "ats": "greenhouse",
+    "slug": "gusto",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Carvana",
+    "ats": "greenhouse",
+    "slug": "carvana",
+    "fields": [
+      "software",
+      "business"
+    ]
+  },
+  {
+    "name": "Nextdoor",
+    "ats": "greenhouse",
+    "slug": "nextdoor",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Cribl",
+    "ats": "greenhouse",
+    "slug": "cribl",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "DRW",
+    "ats": "greenhouse",
+    "slug": "drweng",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Schonfeld",
+    "ats": "greenhouse",
+    "slug": "schonfeld",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Transmarket Group",
+    "ats": "greenhouse",
+    "slug": "transmarketgroup",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Engineers Gate",
+    "ats": "greenhouse",
+    "slug": "engineersgate",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Palantir",
+    "ats": "lever",
+    "slug": "palantir",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Kepler",
+    "ats": "lever",
+    "slug": "kepler",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "ShyftLabs",
+    "ats": "lever",
+    "slug": "shyftlabs",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Toyota Research Institute",
+    "ats": "lever",
+    "slug": "tri",
+    "fields": [
+      "software",
+      "data",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Field AI",
+    "ats": "lever",
+    "slug": "field-ai",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Voleon",
+    "ats": "lever",
+    "slug": "voleon",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Exowatt",
+    "ats": "lever",
+    "slug": "exowatt",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Belvedere Trading",
+    "ats": "lever",
+    "slug": "belvederetrading",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Zoox",
+    "ats": "lever",
+    "slug": "zoox",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Shield AI",
+    "ats": "lever",
+    "slug": "shieldai",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Spotify",
+    "ats": "lever",
+    "slug": "spotify",
+    "fields": [
+      "software",
+      "data",
+      "design",
+      "marketing"
+    ],
+    "notes": "Some of its internship postings are conference-gated (not open applications) - read the posting before queueing."
+  },
+  {
+    "name": "Pylon",
+    "ats": "ashby",
+    "slug": "pylon-labs",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Fundwell",
+    "ats": "ashby",
+    "slug": "fundwell",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Modal",
+    "ats": "ashby",
+    "slug": "modal",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Mistral AI",
+    "ats": "ashby",
+    "slug": "mistral.ai",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "OpusClip",
+    "ats": "ashby",
+    "slug": "opusclip",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "RapDev",
+    "ats": "ashby",
+    "slug": "rapdev",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Kognitos",
+    "ats": "ashby",
+    "slug": "Kognitos",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Anthelion Capital",
+    "ats": "ashby",
+    "slug": "anthelioncap",
+    "fields": [
+      "software",
+      "finance"
+    ]
+  },
+  {
+    "name": "Rivian and VW Group Technology",
+    "ats": "ashby",
+    "slug": "rivianvw.tech",
+    "fields": [
+      "software",
+      "electrical"
+    ]
+  },
+  {
+    "name": "Ramp",
+    "ats": "ashby",
+    "slug": "ramp",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Perplexity",
+    "ats": "ashby",
+    "slug": "perplexity",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Replit",
+    "ats": "ashby",
+    "slug": "replit",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Notion",
+    "ats": "ashby",
+    "slug": "notion",
+    "fields": [
+      "software",
+      "design"
+    ]
+  },
+  {
+    "name": "OpenAI",
+    "ats": "ashby",
+    "slug": "openai",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Snowflake",
+    "ats": "ashby",
+    "slug": "snowflake",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Cohere",
+    "ats": "ashby",
+    "slug": "cohere",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Cerebras",
+    "ats": "ashby",
+    "slug": "cerebras",
+    "fields": [
+      "software",
+      "electrical"
+    ]
+  },
+  {
+    "name": "Skydio",
+    "ats": "ashby",
+    "slug": "skydio",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ]
+  },
+  {
+    "name": "Deepgram",
+    "ats": "ashby",
+    "slug": "deepgram",
+    "fields": [
+      "software",
+      "data"
+    ]
+  },
+  {
+    "name": "Harvey",
+    "ats": "ashby",
+    "slug": "harvey",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "LangChain",
+    "ats": "ashby",
+    "slug": "langchain",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "Abridge",
+    "ats": "ashby",
+    "slug": "abridge",
+    "fields": [
+      "software",
+      "data",
+      "healthcare"
+    ]
+  },
+  {
+    "name": "Weaviate",
+    "ats": "ashby",
+    "slug": "weaviate",
+    "fields": [
+      "software"
+    ]
+  },
+  {
+    "name": "NVIDIA",
+    "ats": "workday",
+    "host": "nvidia.wd5.myworkdayjobs.com",
+    "slug": "nvidia",
+    "site": "NVIDIAExternalCareerSite",
+    "fields": [
+      "software",
+      "data",
+      "electrical"
+    ],
+    "notes": "The first pages of an 'intern' search are mostly non-US; discover.js pages up to 300 rows per board for that reason."
+  },
+  {
+    "name": "Salesforce",
+    "ats": "workday",
+    "host": "salesforce.wd12.myworkdayjobs.com",
+    "slug": "salesforce",
+    "site": "External_Career_Site",
+    "fields": [
+      "software",
+      "data",
+      "business",
+      "marketing",
+      "finance"
+    ]
+  },
+  {
+    "name": "Marmon Holdings",
+    "ats": "workday",
+    "host": "marmon.wd501.myworkdayjobs.com",
+    "slug": "marmon",
+    "site": "Marmon_MSIP_Internships",
+    "fields": [
+      "software",
+      "mechanical",
+      "electrical",
+      "business",
+      "finance",
+      "supply-chain"
+    ]
+  },
+  {
+    "name": "Leidos",
+    "ats": "workday",
+    "host": "leidos.wd5.myworkdayjobs.com",
+    "slug": "leidos",
+    "site": "External",
+    "fields": [
+      "software",
+      "electrical"
+    ]
+  },
+  {
+    "name": "RTX",
+    "ats": "workday",
+    "host": "globalhr.wd5.myworkdayjobs.com",
+    "slug": "globalhr",
+    "site": "Private_Posting_No_TMP",
+    "fields": [
+      "software",
+      "electrical",
+      "mechanical"
+    ],
+    "notes": "RTX (Raytheon) uses the tenant name 'globalhr'."
+  },
+  {
+    "name": "PIMCO",
+    "ats": "workday",
+    "host": "pimco.wd1.myworkdayjobs.com",
+    "slug": "pimco",
+    "site": "pimco-careers",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Motorola Solutions",
+    "ats": "workday",
+    "host": "motorolasolutions.wd5.myworkdayjobs.com",
+    "slug": "motorolasolutions",
+    "site": "Careers",
+    "fields": [
+      "software",
+      "electrical",
+      "finance",
+      "business"
+    ],
+    "notes": "Starter entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Pfizer",
+    "ats": "workday",
+    "host": "pfizer.wd1.myworkdayjobs.com",
+    "slug": "pfizer",
+    "site": "PfizerCareers",
+    "fields": [
+      "healthcare",
+      "chemical",
+      "biomedical",
+      "business"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01. Global board - many non-US rows, filtered by location."
+  },
+  {
+    "name": "Chevron",
+    "ats": "workday",
+    "host": "chevron.wd5.myworkdayjobs.com",
+    "slug": "chevron",
+    "site": "jobs",
+    "fields": [
+      "chemical",
+      "mechanical",
+      "electrical",
+      "civil",
+      "finance",
+      "business"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "3M",
+    "ats": "workday",
+    "host": "3m.wd1.myworkdayjobs.com",
+    "slug": "3m",
+    "site": "Search",
+    "fields": [
+      "chemical",
+      "mechanical",
+      "electrical",
+      "supply-chain",
+      "marketing",
+      "business"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Target",
+    "ats": "workday",
+    "host": "target.wd5.myworkdayjobs.com",
+    "slug": "target",
+    "site": "targetcareers",
+    "fields": [
+      "business",
+      "marketing",
+      "supply-chain",
+      "finance",
+      "software"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Nike",
+    "ats": "workday",
+    "host": "nike.wd1.myworkdayjobs.com",
+    "slug": "nike",
+    "site": "nke",
+    "fields": [
+      "design",
+      "marketing",
+      "business",
+      "supply-chain",
+      "software"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Medtronic",
+    "ats": "workday",
+    "host": "medtronic.wd1.myworkdayjobs.com",
+    "slug": "medtronic",
+    "site": "MedtronicCareers",
+    "fields": [
+      "biomedical",
+      "mechanical",
+      "electrical",
+      "software",
+      "healthcare"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Johnson & Johnson",
+    "ats": "workday",
+    "host": "jj.wd5.myworkdayjobs.com",
+    "slug": "jj",
+    "site": "JJ",
+    "fields": [
+      "biomedical",
+      "chemical",
+      "healthcare",
+      "supply-chain",
+      "finance",
+      "business"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Procter & Gamble",
+    "ats": "workday",
+    "host": "pg.wd5.myworkdayjobs.com",
+    "slug": "pg",
+    "site": "1000",
+    "fields": [
+      "chemical",
+      "mechanical",
+      "supply-chain",
+      "marketing",
+      "finance",
+      "accounting",
+      "business"
+    ],
+    "notes": "Starter non-tech entry; board verified live 2026-12-01."
+  },
+  {
+    "name": "Vanguard",
+    "ats": "workday",
+    "host": "vanguard.wd5.myworkdayjobs.com",
+    "slug": "vanguard",
+    "site": "vanguard_external",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Ameriprise Financial",
+    "ats": "workday",
+    "host": "ameriprise.wd5.myworkdayjobs.com",
+    "slug": "ameriprise",
+    "site": "Ameriprise",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Visa",
+    "ats": "workday",
+    "host": "visa.wd5.myworkdayjobs.com",
+    "slug": "visa",
+    "site": "Visa_Early_Careers",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Crowe",
+    "ats": "workday",
+    "host": "crowe.wd12.myworkdayjobs.com",
+    "slug": "crowe",
+    "site": "External_Careers",
+    "fields": [
+      "accounting",
+      "consulting"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Travelers",
+    "ats": "workday",
+    "host": "travelers.wd5.myworkdayjobs.com",
+    "slug": "travelers",
+    "site": "External",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Capital One",
+    "ats": "workday",
+    "host": "capitalone.wd12.myworkdayjobs.com",
+    "slug": "capitalone",
+    "site": "Capital_One",
+    "fields": [
+      "finance",
+      "business",
+      "data",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "PNC",
+    "ats": "workday",
+    "host": "pnc.wd5.myworkdayjobs.com",
+    "slug": "pnc",
+    "site": "External",
+    "fields": [
+      "finance",
+      "business",
+      "accounting"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Truist",
+    "ats": "workday",
+    "host": "truist.wd1.myworkdayjobs.com",
+    "slug": "truist",
+    "site": "Careers",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "U.S. Bank",
+    "ats": "workday",
+    "host": "usbank.wd1.myworkdayjobs.com",
+    "slug": "usbank",
+    "site": "US_Bank_Careers",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Citi",
+    "ats": "workday",
+    "host": "citi.wd5.myworkdayjobs.com",
+    "slug": "citi",
+    "site": "2",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "TD Bank",
+    "ats": "workday",
+    "host": "td.wd3.myworkdayjobs.com",
+    "slug": "td",
+    "site": "TD_Bank_Careers",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "BMO",
+    "ats": "workday",
+    "host": "bmo.wd3.myworkdayjobs.com",
+    "slug": "bmo",
+    "site": "Campus",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Barclays",
+    "ats": "workday",
+    "host": "barclays.wd3.myworkdayjobs.com",
+    "slug": "barclays",
+    "site": "External_Career_Site_Barclays",
+    "fields": [
+      "finance"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "BlackRock",
+    "ats": "workday",
+    "host": "blackrock.wd1.myworkdayjobs.com",
+    "slug": "blackrock",
+    "site": "BlackRock_Early_Careers_Program",
+    "fields": [
+      "finance",
+      "business",
+      "software",
+      "data"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Fidelity Investments",
+    "ats": "workday",
+    "host": "fmr.wd1.myworkdayjobs.com",
+    "slug": "fmr",
+    "site": "targeted",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "State Street",
+    "ats": "workday",
+    "host": "statestreet.wd1.myworkdayjobs.com",
+    "slug": "statestreet",
+    "site": "Global",
+    "fields": [
+      "finance",
+      "accounting",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "TIAA",
+    "ats": "workday",
+    "host": "tiaa.wd1.myworkdayjobs.com",
+    "slug": "tiaa",
+    "site": "Search",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Raymond James",
+    "ats": "workday",
+    "host": "raymondjames.wd1.myworkdayjobs.com",
+    "slug": "raymondjames",
+    "site": "RaymondJamesEarlyCareers",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Nasdaq",
+    "ats": "workday",
+    "host": "nasdaq.wd1.myworkdayjobs.com",
+    "slug": "nasdaq",
+    "site": "Global_External_Site",
+    "fields": [
+      "finance",
+      "software",
+      "data"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "CME Group",
+    "ats": "workday",
+    "host": "cmegroup.wd1.myworkdayjobs.com",
+    "slug": "cmegroup",
+    "site": "cme_careers",
+    "fields": [
+      "finance",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Mastercard",
+    "ats": "workday",
+    "host": "mastercard.wd1.myworkdayjobs.com",
+    "slug": "mastercard",
+    "site": "Campus",
+    "fields": [
+      "finance",
+      "business",
+      "software",
+      "data"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "PayPal",
+    "ats": "workday",
+    "host": "paypal.wd1.myworkdayjobs.com",
+    "slug": "paypal",
+    "site": "jobs",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "PwC",
+    "ats": "workday",
+    "host": "pwc.wd3.myworkdayjobs.com",
+    "slug": "pwc",
+    "site": "Global_Campus_Careers",
+    "fields": [
+      "accounting",
+      "consulting",
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "RSM",
+    "ats": "workday",
+    "host": "rsm.wd1.myworkdayjobs.com",
+    "slug": "rsm",
+    "site": "RSMCareers",
+    "fields": [
+      "accounting",
+      "consulting"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Nationwide",
+    "ats": "workday",
+    "host": "nationwide.wd1.myworkdayjobs.com",
+    "slug": "nationwide",
+    "site": "Nationwide_Career",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "AIG",
+    "ats": "workday",
+    "host": "aig.wd1.myworkdayjobs.com",
+    "slug": "aig",
+    "site": "early_careers",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "Allstate",
+    "ats": "workday",
+    "host": "allstate.wd5.myworkdayjobs.com",
+    "slug": "allstate",
+    "site": "allstate_careers",
+    "fields": [
+      "finance",
+      "business",
+      "software"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  },
+  {
+    "name": "JLL",
+    "ats": "workday",
+    "host": "jll.wd1.myworkdayjobs.com",
+    "slug": "jll",
+    "site": "jllcareers",
+    "fields": [
+      "finance",
+      "business"
+    ],
+    "notes": "Added for finance/business users; board verified live 2026-12-01."
+  }
+]

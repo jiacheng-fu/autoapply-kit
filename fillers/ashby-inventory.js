@@ -1,0 +1,6 @@
+async (page) => {
+  const P = /*@PROFILE*/ null;
+  // Read-only Ashby inventory: every field entry, required flag, control kinds, option labels; captcha + deadline line.
+  await page.waitForTimeout(1500);
+  return await page.evaluate(() => { const fs = [...document.querySelectorAll('[class*="_fieldEntry"]')]; if (!fs.length) return 'NO FIELDS (not on /application?)'; return fs.map((f, i) => { const l = (f.querySelector('label, legend')?.innerText || '').replace(/\s+/g, ' ').trim(); const req = /\*/.test(l) || !!f.querySelector('[required],[aria-required=true]'); const kinds = [...new Set([...f.querySelectorAll('input,textarea,button,select')].map(e => e.tagName === 'BUTTON' ? 'btn:' + e.innerText.trim() : e.tagName === 'SELECT' ? 'select' : e.type))].join(','); const opts = [...f.querySelectorAll('label')].slice(1).map(x => x.innerText.trim()).filter(Boolean).join(' / '); return i + ' ' + (req ? '*' : ' ') + l.slice(0, 170) + ' {' + kinds.slice(0, 80) + '}' + (opts ? ' [' + opts.slice(0, 260) + ']' : ''); }).join('\n') + '\nrecaptcha-v2:' + !!document.querySelector('iframe[src*="recaptcha/api2/anchor"]') + ' | ' + ((document.body.innerText.match(/Deadline[^\n]*/) || [''])[0]); });
+}

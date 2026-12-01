@@ -1,0 +1,20 @@
+{
+  "name": "autoapply-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code + Playwright MCP + Gmail internship application pipeline: discovery, queue, profile-driven form filling, tracking.",
+  "scripts": {
+    "setup": "node autoapply/setup.js",
+    "start-session": "node autoapply/next.js && node autoapply/deadlines.js && node autoapply/audit.js",
+    "scan": "node autoapply/scan.js",
+    "build-fillers": "node fillers/build.js",
+    "resume": "node resume/convert-to-pdf.js",
+    "pii-scan": "node autoapply/pii-scan.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.0.0"
+  }
+}

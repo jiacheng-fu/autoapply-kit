@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alex Example - Resume</title>
+    <!--
+      EXAMPLE canonical resume for the fictional "Alex Example" in
+      autoapply/profile.example.json. Copy it to your own file (e.g. resume/My_Resume.html,
+      gitignored), point profile.json > documents.resumeHtml at it, and replace every word.
+
+      resume/tailor/tailor.js parses THIS structure - keep it when you edit (copy the
+      markup from the body below; it is not repeated here because tailor.js would parse it):
+        - one bullet list (ul) per entry, each bullet an li starting with the bullet entity;
+          tailor reorders the bullets inside each list, it never edits them
+        - skills lines: a p whose first child is a span of class skill-category holding
+          "Category:" (the colon INSIDE the span), then comma-separated terms; commas inside
+          parentheses do not split a term
+        - the graduation date in the education header reads "Expected Mon YYYY"
+          (resume-for.js coop builds swap exactly that string for the co-op graduation date)
+        - education extras sit in div.edu-line, which tailor leaves alone
+      Bullets are a literal bullet character rather than CSS list markers: Chrome draws list-style
+      markers as vector art that never reaches the PDF text layer, so ATS parsers cannot tell
+      a new bullet from a wrapped line.
+    -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 10pt;
+            line-height: 1.05;
+            color: #000;
+            background: #fff;
+            font-variant-ligatures: none;
+        }
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .header h1 {
+            font-size: 21pt;
+            font-weight: bold;
+            margin-bottom: 1px;
+        }
+        .contact-info {
+            font-size: 9.5pt;
+        }
+        .contact-info a {
+            color: #000;
+            text-decoration: underline;
+        }
+        /* Sections */
+        .section-title {
+            font-weight: bold;
+            font-size: 10.5pt;
+            margin-top: 3px;
+            margin-bottom: 2px;
+            border-bottom: 1.2px solid #000;
+            padding-bottom: 1px;
+        }
+        /* Entries */
+        .entry {
+            margin-bottom: 2px;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 10pt;
+        }
+        .entry-header .dates {
+            white-space: nowrap;
+            padding-left: 12px;
+        }
+        .role {
+            font-style: italic;
+            font-size: 10pt;
+        }
+        .edu-line {
+            font-size: 10pt;
+        }
+        ul {
+            list-style-type: none;
+            margin-left: 22px;
+            margin-top: 1px;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 1px;
+            font-size: 10pt;
+            /* hanging indent so wrapped lines align with the text after the bullet */
+            text-indent: -7.8px;
+        }
+        .skills-content p {
+            font-size: 10pt;
+            margin-bottom: 1px;
+        }
+        .skill-category {
+            font-weight: bold;
+        }
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>Alex Example</h1>
+        <div class="contact-info">Springfield, IL | (555) 010-0000 | alex.example@example.com</div>
+        <div class="contact-info"><a href="https://www.linkedin.com/in/your-handle">linkedin.com/in/your-handle</a></div>
+    </div>
+
+    <!-- Education -->
+    <div class="section-title">EDUCATION</div>
+    <div class="entry">
+        <div class="entry-header">
+            <span>State University, Springfield, IL</span>
+            <span class="dates">Expected May 2028</span>
+        </div>
+        <div class="role">Bachelor of Science in Industrial Engineering, Minor in Business Analytics | GPA: 3.50/4.00</div>
+        <div class="edu-line"><span class="skill-category">Coursework:</span> Engineering Economics, Operations Research, Probability &amp; Statistics, Manufacturing Processes, Database Systems, Financial Accounting</div>
+        <div class="edu-line"><span class="skill-category">Honors:</span> Dean's List (two semesters), Engineering Student Council treasurer</div>
+    </div>
+
+    <!-- Experience -->
+    <div class="section-title">EXPERIENCE</div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span>Example Company, Springfield, IL</span>
+            <span class="dates">Jun 2026 &ndash; Aug 2026</span>
+        </div>
+        <div class="role">Operations Analyst Intern</div>
+        <ul>
+            <li>&bull; Built an Excel forecasting model (pivot tables, XLOOKUP, VBA) for weekly inventory across 300 SKUs, cutting stockouts by 18%.</li>
+            <li>&bull; Automated a daily shipping report with Python (pandas) and SQL queries against the warehouse database, saving the team 5 hours a week.</li>
+            <li>&bull; Redesigned a packing-station layout in SolidWorks using time studies and process mapping, raising throughput by 12%.</li>
+            <li>&bull; Presented a cost-benefit analysis of the new layout to the plant manager; it was approved for two more lines.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span>State University Data Lab, Springfield, IL</span>
+            <span class="dates">Jan 2026 &ndash; May 2026</span>
+        </div>
+        <div class="role">Undergraduate Research Assistant</div>
+        <ul>
+            <li>&bull; Cleaned and analyzed 40,000 survey responses in Python and R, and built Tableau dashboards the research group reviewed weekly.</li>
+            <li>&bull; Wrote a regression analysis of energy use across 25 campus buildings that supported a facilities budget proposal.</li>
+            <li>&bull; Documented the data pipeline in Git so two new assistants could rerun every figure from raw data.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span>Campus Tutoring Center, Springfield, IL</span>
+            <span class="dates">Aug 2025 &ndash; Present</span>
+        </div>
+        <div class="role">Math and Statistics Tutor</div>
+        <ul>
+            <li>&bull; Tutor 30+ students per semester in calculus and statistics, in one-on-one and small-group sessions.</li>
+            <li>&bull; Built a shared spreadsheet tracker for session notes that 12 tutors now use for scheduling and follow-ups.</li>
+        </ul>
+    </div>
+
+    <!-- Projects -->
+    <div class="section-title">PROJECTS</div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span>Budget Planner Web App | JavaScript, React, Node.js, PostgreSQL</span>
+            <span class="dates">2026</span>
+        </div>
+        <ul>
+            <li>&bull; Built a React app that categorizes bank CSV exports and charts monthly spending; 50 classmates use it to plan semester budgets.</li>
+            <li>&bull; Wrote a Node.js REST API with PostgreSQL storage, covered by unit tests in Jest.</li>
+        </ul>
+    </div>
+
+    <div class="entry">
+        <div class="entry-header">
+            <span>Solar Cart Chassis | SolidWorks, FEA, MATLAB</span>
+            <span class="dates">2025</span>
+        </div>
+        <ul>
+            <li>&bull; Designed an aluminum chassis in SolidWorks and validated it with FEA, cutting weight by 20% while staying under the load limit.</li>
+            <li>&bull; Modeled battery range in MATLAB to size the solar panel for a 10 km campus route.</li>
+        </ul>
+    </div>
+
+    <!-- Skills -->
+    <div class="section-title">SKILLS</div>
+    <div class="skills-content">
+        <p><span class="skill-category">Languages:</span> Python, SQL, JavaScript, R, MATLAB, HTML, CSS</p>
+        <p><span class="skill-category">Tools:</span> Excel (pivot tables, XLOOKUP, VBA), Tableau, Git, React, Node.js, PostgreSQL, Jest, pandas</p>
+        <p><span class="skill-category">Engineering:</span> SolidWorks, AutoCAD, FEA, time studies, lean manufacturing, process mapping, statistical process control</p>
+        <p><span class="skill-category">Business:</span> financial modeling, cost-benefit analysis, forecasting, inventory planning, public speaking</p>
+    </div>
+</body>
+</html>
